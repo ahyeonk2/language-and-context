@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>야, 게이야!!</title>
-<meta name="claude:search" content="‘게이’라는 단어가 호칭과 조롱으로 남용되는 현상을 다루는 한국어 인터랙티브 기사. 화면을 가득 채운 ‘야, 게이야’로 시작해 한 화면씩 넘어가는 바탕체 기사 위로, 스크롤할수록 2000년대 포털 팝업과 윈도우 알림 같은 광고창이 늘어나 본문을 덮는다. 전원이 꺼지듯 검게 변한 뒤 블루스크린과 시스템 메시지 창이 뜨고, 파란 글씨의 후반부 기사로 이어진다.">
+<meta name="claude:search" content="‘게이’라는 단어가 호칭과 조롱으로 남용되는 현상을 다루는 한국어 인터랙티브 기사. 흰 화면에 ‘야, 게이야’가 한 글자씩 나타난 뒤 흑백이 반전되고, 한 화면씩 넘어가는 바탕체 기사 위로 2000년대 포털 팝업, 윈도우 오류창, 찌라시 같은 창이 늘어나 본문을 덮는다. 전원이 꺼지듯 검게 변한 뒤 블루스크린과 시스템 메시지 창이 뜨고, 파란 바탕에 흰 글씨인 후반부로 이어진다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700;900&family=Black+Han+Sans&family=Nanum+Brush+Script&family=Nanum+Gothic:wght@400;700;800&display=swap">
@@ -27,9 +27,13 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Serif KR",
 
 <style>
 .intro{height:100vh;height:100svh;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.shout{margin:0;font-weight:900;line-height:1;letter-spacing:-.04em;font-size:min(31vw,46vh);font-size:min(31vw,46svh);text-align:center}
+.shout{margin:0;font-weight:900;line-height:1;letter-spacing:-.04em;font-size:min(30vw,41vh);font-size:min(30vw,41svh);padding-top:.12em;text-align:center}
 .shout span{visibility:hidden}
 .shout span.on{visibility:visible}
+/* 소제목: 반전될 때 ‘야’ 위에, ‘야’의 왼쪽 끝~오른쪽 끝 폭에 맞춰 */
+.shout .first-ch{position:relative}
+.shout .sub{position:absolute;left:0;bottom:100%;margin-bottom:.06em;white-space:nowrap;font-weight:700;letter-spacing:0;line-height:1.2;visibility:hidden!important}
+html.inv .shout .sub,html.inv .shout .sub *{visibility:visible!important}
 </style>
 <section class="intro" aria-label="야, 게이야">
   <p class="shout" id="shout" aria-hidden="true"></p>
@@ -45,25 +49,76 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Serif KR",
 .sticky{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center}
 .uses{list-style:none;margin:0 0 1.5em;padding:0}
 .uses li{margin:0 0 .35em}
+/* 용례 항목: 누르면 노란 형광펜이 빠르게 칠해지고, 아래로 예시가 펼쳐짐 */
+.use{cursor:pointer;outline:none}
+/* ‘클릭해보세요’ 툴팁: 1번 항목 오른쪽에서 깜빡임, 한 번 누르면 사라짐 */
+.tip{position:relative;display:inline-block;margin-left:14px;padding:3px 9px;border-radius:6px;font:700 12px/1.3 "Malgun Gothic","Apple SD Gothic Neo","Nanum Gothic",sans-serif;color:#000;background:var(--yellow);vertical-align:1px;pointer-events:none;animation:tipblink 1s steps(1,end) infinite;white-space:nowrap}
+.tip::before{content:"";position:absolute;left:-6px;top:50%;margin-top:-6px;border:6px solid transparent;border-left:0;border-right-color:var(--yellow)}
+@keyframes tipblink{50%{opacity:0}}
+.tip.gone{display:none}
+.use:focus-visible .hl{outline:2px solid var(--yellow);outline-offset:3px}
+.hl{background:linear-gradient(var(--yellow),var(--yellow)) no-repeat 0 60%/0% 88%;transition:background-size .28s ease-out,color .1s .05s;padding:0 .15em;margin:0 -.15em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.use.on .hl{background-size:100% 88%;color:#000}
+.ex{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease .2s}
+.ex>.ex-in{overflow:hidden}
+.use.on~.ex:not(:has(.ex-in:empty)){grid-template-rows:1fr}
+.ex-in p{margin:0 0 .3em;padding-left:1.2em;opacity:0;transform:translateY(-4px);transition:opacity .25s,transform .25s}
+.ex-in p:first-child{margin-top:.9em}.ex-in p:last-child{margin-bottom:1.6em}
+.ex-in .ex-lead{padding-left:1.2em;opacity:.7;font-size:.93em}
+.use.on~.ex .ex-in p{opacity:1;transform:none}
+.use.on~.ex .ex-in p:nth-child(1){transition-delay:.3s}.use.on~.ex .ex-in p:nth-child(2){transition-delay:.4s}
+.use.on~.ex .ex-in p:nth-child(3){transition-delay:.5s}.use.on~.ex .ex-in p:nth-child(4){transition-delay:.6s}
+.use.on~.ex .ex-in p:nth-child(5){transition-delay:.7s}.use.on~.ex .ex-in p:nth-child(6){transition-delay:.8s}
+.use.on~.ex .ex-in p:nth-child(n+7){transition-delay:.9s}
+.ex-in .ex-lead{line-height:1.7;margin-bottom:.6em}
+.use.on~.ex .ex-in .ex-lead{opacity:.75}
+.use.on~.ex .ex-in .ex-note{opacity:.6}
+.ex-in .ex-note{font-size:.85em;line-height:1.7;margin-top:.7em}
 .later{opacity:0;transition:opacity .6s}
 .later.on{opacity:1}
 </style>
 <div class="article" id="firstHalf">
   <section class="sec" id="s1"><div class="col">
-    <p>이 말을 듣고 어떤 생각이 먼저 드는가? 게이라는 단어는 일반적으로 남자 동성애자를 칭할 때 사용되는 말이다. 그러나 최근 일부 10대, 20대 사이에서는 ‘게이’라는 단어가 남자 동성애자의 뜻뿐만 아니라 남녀 불문 친밀감을 표현하는 단어로 사용되고 있다. 어째서 하필 ‘게이’라는 단어가 이러한 의미로 사용되기 시작했을까? 또 사람들은 언제, 어디서, 누구에게, 왜 이 말을 사용하는 것일까?</p>
+    <p>이 말을 듣고 어떤 생각이 먼저 드는가?</p>
+    <p>게이라는 단어는 일반적으로 남자 동성애자를 칭할 때 사용되는 말이다. 그러나 최근 일부 10대, 20대 사이에서는 ‘게이’라는 단어가 남자 동성애자의 뜻뿐만 아니라 남녀 불문 친밀감을 표현하는 단어로 사용되고 있다. 어째서 하필 ‘게이’라는 단어가 이러한 의미로 사용되기 시작했을까? 또 사람들은 언제, 어디서, 누구에게, 왜 이 말을 사용하는 것일까?</p>
   </div></section>
 
   <section class="sec" id="s2"><div class="col">
     <p>인터넷과 주변 일상에서 수집한 500개의 용례를 바탕으로 이 ‘게이’라는 단어의 쓰임을 크게 세 가지로 나누어보았다.</p>
     <ol class="uses">
-      <li>1. 남성 동성애자를 지칭하는 표현</li>
-      <li>2. 상대를 조롱하거나 면박을 주는 표현 (주로 남-남)</li>
-      <li>3. 성별과 성적 지향에 관계없이 상대를 부르는 호칭 (여자도 쓰고 들음)</li>
+      <li><span class="use" role="button" tabindex="0" aria-expanded="false" aria-controls="use1"><span class="hl">1. 남성 동성애자를 지칭하는 표현</span></span><span class="tip" aria-hidden="true">클릭해보세요</span>
+        <div class="ex" id="use1"><div class="ex-in">
+          <p class="ex-lead">실제로 동성을 좋아하는 사람을 지칭할 때</p>
+          <p>“저 사람 사실 게이래”</p>
+          <p>“저 사람 게이 아님? 남자 좋아할 거 같아”</p>
+          <p>“게이인가봐··· 남자 좋아하나봐”</p>
+        </div></div>
+      </li>
+      <li><span class="use" role="button" tabindex="0" aria-expanded="false" aria-controls="use2"><span class="hl">2. 상대를 조롱하거나 면박을 주는 표현</span></span>
+        <div class="ex" id="use2"><div class="ex-in">
+          <p class="ex-lead">주로 남성 간에 사용되며, 집단 내에서 여성을 연상시키는 행동을 하거나, 소수성을 띄는 행동을 하면 사용한다.</p>
+          <p>마라탕, 불닭볶음면을 먹을 때</p>
+          <p>썬크림을 바르거나 양산을 쓸 때</p>
+          <p>남자에게 하체운동이 좋은데 하체운동을 하지 않을 때</p>
+          <p>다같이 식사를 하러 갔는데 못먹는 음식이 있을 때</p>
+          <p>노래방을 가서 발라드를 부를 때</p>
+          <p>게임에서 일부러 팀에 피해를 주는 플레이를 할 때</p>
+          <p>자신을 귀찮게 하는 행동을 자꾸 할 때</p>
+        </div></div>
+      </li>
+      <li><span class="use" role="button" tabindex="0" aria-expanded="false" aria-controls="use3"><span class="hl">3. 성별과 성적 지향에 관계없이 상대를 부르는 호칭 표현</span></span>
+        <div class="ex" id="use3"><div class="ex-in">
+          <p class="ex-lead">남녀 상관없이 사용된다. 친밀감을 나타내는 표시로 사용되며, 친한 친구면서 인터넷 문화에 익숙한 친구에게만 사용한다고 한다.</p>
+          <p>“(이름) 게이*야”</p>
+          <p>“게이게이야”</p>
+          <p class="ex-note">*인터넷 커뮤니티에서 게시판 이용자를 줄여부르며 시작된 단어라고 유추되지만, 인터넷 문화에 익숙하지 않으면 그 뜻을 유추할 수 없고 동성애자를 지칭하는 표현으로 인식된다.</p>
+        </div></div>
+      </li>
     </ol>
   </div></section>
 
   <section class="sec-tall" id="s3"><div class="sticky"><div class="col">
-    <p>이해하기 어려운가? 불쾌한가? 우스운가? 혹은 너무 익숙해서 아무런 감흥도 없는가?</p>
+    <p>이해하기 어려운가?<br>불쾌한가?<br>우스운가?<br>혹은 너무 익숙해서 아무런 감흥도 없는가?</p>
     <p class="later" id="s3later">누군가에게는 충격적인 표현이 다른 누군가에게는 그저 일상적인 말투에 불과할 뿐이다.</p>
   </div></div></section>
 
@@ -209,10 +264,10 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Serif KR",
 .pe-cta{display:inline-block;background:#FFE600;color:#111;font-weight:800;font-size:.9em;padding:.35em .9em;border:1px solid #c9a800}
 /* F 찌라시 */
 .pf{padding:7px;border:2px solid #111}
-.pf-in{position:relative;border:2px solid #111;padding:.4em .6em 0;text-align:center}
+.pf-in{position:relative;border:2px solid #111;padding:.4em .6em;text-align:center}
 .pf-burst{width:4.4em;margin:0 auto .1em}
 .pf-burst svg{display:block;width:100%}
-.pf-h{line-height:1.12;padding:0 .1em .5em;text-shadow:-1px -1px 0 #fff,1px -1px 0 #fff,-1px 1px 0 #fff,1px 1px 0 #fff,2px 2px 0 rgba(0,0,0,.35)}
+.pf-h{line-height:1.12;padding:.6em .1em .8em;text-shadow:-1px -1px 0 #fff,1px -1px 0 #fff,-1px 1px 0 #fff,1px 1px 0 #fff,2px 2px 0 rgba(0,0,0,.35)}
 .pf-bot{margin:0 -.6em;padding:.3em 0;color:#FFE600;font-weight:900;letter-spacing:.3em}
 .pf-x{position:absolute;right:-1px;top:-1px;z-index:1;width:18px;height:18px;padding:0;border:2px solid #111;background:#fff;color:#111;font:900 11px/1 sans-serif}
 /* G 윈도우 7 알림창 */
@@ -226,6 +281,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Serif KR",
 .pg-h{font-weight:800;line-height:1.4;margin-bottom:.9em}
 .pg-mark{background:#FFE600}
 .pg-btn{display:block;margin:.4em auto 0;padding:.45em 1.4em;font:400 1.15em/1 "Black Han Sans","Malgun Gothic",sans-serif;color:#E2231A;background:linear-gradient(#FDFDFD,#C9C9C9);border:2px solid #777;border-radius:6px!important;box-shadow:inset 0 -2px 0 #999,1px 2px 0 #555}
+.sys-ok{display:block;margin:.8em auto 0;min-width:6em}
+.b1-h{margin:.3em 0 .1em}
 /* 첫 팝업의 닫기 버튼은 깜빡여 클릭을 유도 */
 .first .x{animation:blinkx .55s steps(1,end) infinite}
 @keyframes blinkx{50%{background:#FFE600;color:#E2231A;outline:2px solid #E2231A}}
@@ -242,45 +299,1352 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Serif KR",
 <!-- ── 팝업 문구 데이터 (실제 500개 용례로 교체할 곳) ──
      성적 지향을 중립적으로 지칭하는 용례(1번 유형)는 넣지 않는다.
      temporary 를 false 로 바꾸면 블루스크린의 최종 문구가 표시된다.
-     항목은 문자열 또는 {"text": 본문, "meta": 글 정보(작게 표시), "source": 출처 주소(표시 안 함)} 형식. -->
+     항목은 {"text": 본문, "use": "조롱" 또는 "호칭", "meta": 글 정보(작게 표시, 선택)} 형식. use 가 없으면 조롱으로 본다.
+     2번 항목을 누르면 조롱, 3번을 누르면 호칭 문구 위주로 뜬다. -->
 <script type="application/json" id="popupPhrases">
 {
-  "temporary": false,
-  "items": [
-    {
-      "text": "엽떡 더 착한맛 먹으면 게이? 절대 매워서 그런거아님",
-      "meta": "ㅇㅇ  2026.11.08 13:24:23  조회 82  추천 0  댓글 14",
-      "source": "https://gall.dcinside.com/mgallery/board/view/?id=gov&no=6493546"
-    },
-    {
-      "text": "[일반] (NEW) 코드 안쓴 게이 없지?",
-      "meta": "S갤러(182.161)  2026.08.07 09:47:25"
-    },
-    {
-      "text": "게이 되지 말라고 신이 개입해서 26개월 군생활 마친 후",
-      "meta": "드루퀸50백수로부활  2026.10.28 12:37:36"
-    },
-    "💋2023 게이 뷰티 어워드 - 색조편 💄",
-    "마라탕은 게이 맞음 샹궈는 게이 아님",
-    "귀찌형은 남자가 쓰면 게이 같지않아?",
-    "눈꽃 쟤 혹시 게이냐?",
-    "게이야 트롤짓 하지 말고",
-    "하체운동 이거 좋은 건데 왜 안함? 게이냐?",
-    "노래방에서 발라드를 부르다니··· 이새끼 게이네ㅋㅋ",
-    "게이야 뭐하냐",
-    "게이게이야",
-    "게이야대답해",
-    "이사람백퍼게이임",
-    "갤S8+ 게이 폰 바꾸고 왔다",
-    "스위치 처음쓰는 게이 도움좀",
-    "게이야 닫지마",
-    "민석게이오늘롤ㄱ?",
-    "AI 써서 드론 만들던 게이 다음주에 시험비행 나간다",
-    "솔직히 좀 게이 같아서 안 먹으려고 했는데",
-    "댓 달아준 게이 글 보고 최대한 따라했는데 이정도만 있고 나머지는 없는듯.. 혹시 대체템 어떤거 끼면 좋을지 훈수좀",
-    "반박시 게이",
-    "이새끼게이100퍼입니다"
-  ]
+ "temporary": false,
+ "items": [
+  {
+   "text": "엽떡 더 착한맛 먹으면 게이? 절대 매워서 그런거아님",
+   "use": "조롱",
+   "meta": "ㅇㅇ  2026.11.08 13:24:23  조회 82  추천 0  댓글 14"
+  },
+  {
+   "text": "[일반] (NEW) 코드 안쓴 게이 없지?",
+   "use": "호칭",
+   "meta": "S갤러(182.161)  2026.08.07 09:47:25"
+  },
+  {
+   "text": "게이 되지 말라고 신이 개입해서 26개월 군생활 마친 후",
+   "use": "조롱",
+   "meta": "드루퀸50백수로부활  2026.10.28 12:37:36"
+  },
+  {
+   "text": "💋2023 게이 뷰티 어워드 - 색조편 💄",
+   "use": "조롱"
+  },
+  {
+   "text": "마라탕은 게이 맞음 샹궈는 게이 아님",
+   "use": "조롱"
+  },
+  {
+   "text": "귀찌형은 남자가 쓰면 게이 같지않아?",
+   "use": "조롱"
+  },
+  {
+   "text": "눈꽃 쟤 혹시 게이냐?",
+   "use": "조롱"
+  },
+  {
+   "text": "게이야 트롤짓 하지 말고",
+   "use": "호칭"
+  },
+  {
+   "text": "하체운동 이거 좋은 건데 왜 안함? 게이냐?",
+   "use": "조롱"
+  },
+  {
+   "text": "노래방에서 발라드를 부르다니··· 이새끼 게이네ㅋㅋ",
+   "use": "조롱"
+  },
+  {
+   "text": "게이야 뭐하냐",
+   "use": "호칭"
+  },
+  {
+   "text": "게이게이야",
+   "use": "호칭"
+  },
+  {
+   "text": "게이야대답해",
+   "use": "호칭"
+  },
+  {
+   "text": "이사람백퍼게이임",
+   "use": "조롱"
+  },
+  {
+   "text": "갤S8+ 게이 폰 바꾸고 왔다",
+   "use": "조롱"
+  },
+  {
+   "text": "스위치 처음쓰는 게이 도움좀",
+   "use": "호칭"
+  },
+  {
+   "text": "게이야 닫지마",
+   "use": "호칭"
+  },
+  {
+   "text": "민석게이오늘롤ㄱ?",
+   "use": "호칭"
+  },
+  {
+   "text": "AI 써서 드론 만들던 게이 다음주에 시험비행 나간다",
+   "use": "호칭"
+  },
+  {
+   "text": "솔직히 좀 게이 같아서 안 먹으려고 했는데",
+   "use": "조롱"
+  },
+  {
+   "text": "댓 달아준 게이 글 보고 최대한 따라했는데 이정도만 있고 나머지는 없는듯.. 혹시 대체템 어떤거 끼면 좋을지 훈수좀",
+   "use": "호칭"
+  },
+  {
+   "text": "반박시 게이",
+   "use": "조롱"
+  },
+  {
+   "text": "이새끼게이100퍼입니다",
+   "use": "조롱"
+  },
+  {
+   "text": "게이 매매 2월 정산 현황과 매매 팁",
+   "use": "조롱"
+  },
+  {
+   "text": "촉탁 게이들아 팁이다…",
+   "use": "호칭"
+  },
+  {
+   "text": "남자가 우산(양산)쓰고 다니면 게이 같아?",
+   "use": "조롱"
+  },
+  {
+   "text": "(세트는 게이가 아니다!!)기초부터 심화까지! 세트의 모든것을 담은 세트 사용법 강의입니다!(업데이트 중)",
+   "use": "조롱"
+  },
+  {
+   "text": "선크림 안쓰고 양산/마스크 게이 있어??",
+   "use": "호칭"
+  },
+  {
+   "text": "이제 완전 게이 됐다",
+   "use": "조롱"
+  },
+  {
+   "text": "프파 30~60cm 사이 남는거 있는 게이 (거래 예약중)",
+   "use": "호칭"
+  },
+  {
+   "text": "마라탕은 게이 맞음",
+   "use": "조롱"
+  },
+  {
+   "text": "마라탕까지는 게이 아니지?",
+   "use": "조롱"
+  },
+  {
+   "text": "진주 게이 아니랄까봐 지이처럼 마라탕 좋아하네",
+   "use": "조롱"
+  },
+  {
+   "text": "3대 게이 음식",
+   "use": "조롱"
+  },
+  {
+   "text": "마라탕 <<<< 좋아하면 게이임",
+   "use": "조롱"
+  },
+  {
+   "text": "엽떡먹는게 게이라고 하는새끼들 특",
+   "use": "조롱"
+  },
+  {
+   "text": "무알콜맥주시키면 게이 100퍼임",
+   "use": "조롱"
+  },
+  {
+   "text": "양산은 솔직히 게이 맞지 ㅋㅋㅋㅋ",
+   "use": "조롱"
+  },
+  {
+   "text": "양산 쓴다고 게이 ㅇㅈㄹ ㅋㅋㅋ",
+   "use": "조롱"
+  },
+  {
+   "text": "양산 << 씹게이들이나 하는 행동",
+   "use": "조롱"
+  },
+  {
+   "text": "게이 같이 양산 마렵네용",
+   "use": "조롱"
+  },
+  {
+   "text": "요새 양산 쓰고 다니면 게이임?",
+   "use": "조롱"
+  },
+  {
+   "text": "양산 쓰는 게이새끼들 개많아졌네..ipg",
+   "use": "조롱"
+  },
+  {
+   "text": "게이들은 살면서 코쿵당한 향수 뭐있노",
+   "use": "호칭"
+  },
+  {
+   "text": "게이들이 뽑은 올해의 향수",
+   "use": "호칭"
+  },
+  {
+   "text": "여자가 남자 향수 쓰면 반전 매력 / 남자가 여자 향수 쓰면 게이",
+   "use": "조롱"
+  },
+  {
+   "text": "게이들이 뽑은 2026년 최고의 향수",
+   "use": "호칭"
+  },
+  {
+   "text": "여기서 사면 된다 게이야",
+   "use": "호칭"
+  },
+  {
+   "text": "남자가 립밤 바르면 게이갇냐",
+   "use": "조롱"
+  },
+  {
+   "text": "립밤,핸드크림 여름에도 바르는 게이있음?",
+   "use": "호칭"
+  },
+  {
+   "text": "보닌 십게이마냥 립밤 바름",
+   "use": "조롱"
+  },
+  {
+   "text": "글 싼 게이 왜 지웠노",
+   "use": "호칭"
+  },
+  {
+   "text": "패딩? 게이냐..?",
+   "use": "조롱"
+  },
+  {
+   "text": "겨울철 게이 특",
+   "use": "조롱"
+  },
+  {
+   "text": "아보카젠정 먹어본 게이 없음?",
+   "use": "호칭"
+  },
+  {
+   "text": "남자 면허 2종 = 게이",
+   "use": "조롱"
+  },
+  {
+   "text": "PC) 1회차 엔딩 봤다! 상으로 프레이야 대검 복지해줄 게이 구함",
+   "use": "호칭"
+  },
+  {
+   "text": "념글 대검게이는 기질이라니까 이해해줘라",
+   "use": "호칭"
+  },
+  {
+   "text": "유게이들이 여친 없는 이유",
+   "use": "호칭"
+  },
+  {
+   "text": "30대때 20살한테 고백받은 유게이의 최후.jpg",
+   "use": "호칭"
+  },
+  {
+   "text": "여름 게이 특 레전드.jpg",
+   "use": "조롱"
+  },
+  {
+   "text": "본인을 여자라 지칭하는 게이 특",
+   "use": "조롱"
+  },
+  {
+   "text": "게이 용어 총정리 *중요 (완장 공지부탁)",
+   "use": "조롱"
+  },
+  {
+   "text": "게이 특) 실험체 1페에서 사림",
+   "use": "조롱"
+  },
+  {
+   "text": "나처럼 운동 깔짝깔짝 적당히만 하는 게이 있어?",
+   "use": "호칭"
+  },
+  {
+   "text": "쌉게이급 하남자 특",
+   "use": "조롱"
+  },
+  {
+   "text": "아래 청계산 게이 코스 추천해준다",
+   "use": "호칭"
+  },
+  {
+   "text": "여장갤 게이 특",
+   "use": "조롱"
+  },
+  {
+   "text": "등산장비는 일반등산(게이)용 을 따로 구분해야함",
+   "use": "조롱"
+  },
+  {
+   "text": "제습함 쓰는 게이 특",
+   "use": "조롱"
+  },
+  {
+   "text": "현명한 게이 머 특)",
+   "use": "호칭"
+  },
+  {
+   "text": "게이 특) 덥다고 에어컨틀고 여자랑 하하호호함",
+   "use": "조롱"
+  },
+  {
+   "text": "내 주변 게이 특",
+   "use": "조롱"
+  },
+  {
+   "text": "이쯤에서 상남자랑 게이 특",
+   "use": "조롱"
+  },
+  {
+   "text": "프로그래머 게이 특",
+   "use": "조롱"
+  },
+  {
+   "text": "스압 주의] 우리 루루몬씨 지인 게이 니글 보고 다시 1시간 다시보기 정독 하고 왔다",
+   "use": "호칭"
+  },
+  {
+   "text": "흡혈영약 마실때 도트힐기도 쓴다 vs 쓰면 게이",
+   "use": "조롱"
+  },
+  {
+   "text": "탱크 스몰 차면 게이 같다는 분위기가 있었군;",
+   "use": "조롱"
+  },
+  {
+   "text": "지난번 레푸히오?게이도 그렇더니 별로임 진짜",
+   "use": "조롱"
+  },
+  {
+   "text": "ISP랑 WPI 섞어서 타마시는 게이 있음??",
+   "use": "호칭"
+  },
+  {
+   "text": "부산 게이 2 / 15 마감",
+   "use": "호칭"
+  },
+  {
+   "text": "미탸 뽑으면 게이",
+   "use": "조롱"
+  },
+  {
+   "text": "근데 우라우메 좋아하면 게이 아니지 않음?",
+   "use": "조롱"
+  },
+  {
+   "text": "니오 좋아하는 건 게이 아니지?",
+   "use": "조롱"
+  },
+  {
+   "text": "대화문에서 계약 벗어나야 된다는 선택지만 안 고르면 게이 각성은 안 함?",
+   "use": "조롱"
+  },
+  {
+   "text": "아무것도 모르는 쌩초보 게이들아(구매 및 등록)",
+   "use": "호칭"
+  },
+  {
+   "text": "1570 까지 키운 게이 각직업 티어 정리",
+   "use": "호칭"
+  },
+  {
+   "text": "얘 진짜 게이냐?",
+   "use": "조롱"
+  },
+  {
+   "text": "게이냐?",
+   "use": "조롱"
+  },
+  {
+   "text": "남자가 15파운드 못들면 게이냐",
+   "use": "조롱"
+  },
+  {
+   "text": "시코우 사장 게이냐?",
+   "use": "조롱"
+  },
+  {
+   "text": "이게 게이임",
+   "use": "조롱"
+  },
+  {
+   "text": "여자거나 게이임<<이건 무슨 밈임?",
+   "use": "조롱"
+  },
+  {
+   "text": "주딱 빠는거 < 게이임..?",
+   "use": "조롱"
+  },
+  {
+   "text": "무드독 게이임?",
+   "use": "조롱"
+  },
+  {
+   "text": "세베리안 좋아하는 건 게이냐 여자냐",
+   "use": "조롱"
+  },
+  {
+   "text": "글삭하지마라 게이야",
+   "use": "호칭"
+  },
+  {
+   "text": "니들 게이냐?",
+   "use": "조롱"
+  },
+  {
+   "text": "이거 게이냐?",
+   "use": "조롱"
+  },
+  {
+   "text": "남자 팔털밀면 게이임?",
+   "use": "조롱"
+  },
+  {
+   "text": "아까 DNR 도움달라던 게이임 스샷 첨부할게",
+   "use": "호칭"
+  },
+  {
+   "text": "이겜 하는 애들 게이임?",
+   "use": "조롱"
+  },
+  {
+   "text": "인게임 이스 파티 줄이면 게이임",
+   "use": "조롱"
+  },
+  {
+   "text": "게이임",
+   "use": "호칭"
+  },
+  {
+   "text": "휴대폰케이스 끼면 게이임",
+   "use": "조롱"
+  },
+  {
+   "text": "논. < 게이임?",
+   "use": "조롱"
+  },
+  {
+   "text": "근데 얘 게이냐?",
+   "use": "조롱"
+  },
+  {
+   "text": "게이는 아닌데..특) 게이임",
+   "use": "조롱"
+  },
+  {
+   "text": "남자는 왜 핑크 좋아하면 게이냐",
+   "use": "조롱"
+  },
+  {
+   "text": "조던 1 굽 잇는거 신으면 게이냐",
+   "use": "조롱"
+  },
+  {
+   "text": "잠바 남법 사면 게이냐",
+   "use": "조롱"
+  },
+  {
+   "text": "팔짧아서 손목접고 다니면 게이냐?",
+   "use": "조롱"
+  },
+  {
+   "text": "남자가 성형을? 게이냐?",
+   "use": "조롱"
+  },
+  {
+   "text": "약혐)이거 게이냐 아니냐",
+   "use": "조롱"
+  },
+  {
+   "text": "패딩입으면 게이냐",
+   "use": "조롱"
+  },
+  {
+   "text": "646 게이냐",
+   "use": "조롱"
+  },
+  {
+   "text": "게이가 되기에 최적화된 운동이 자전거임",
+   "use": "조롱"
+  },
+  {
+   "text": "게이들아 이 중고 자전거 탈만해??",
+   "use": "호칭"
+  },
+  {
+   "text": "설마 오늘 게이들이나 타는 로드 탄거 아니지?",
+   "use": "조롱"
+  },
+  {
+   "text": "대구 게이들 있어??",
+   "use": "호칭"
+  },
+  {
+   "text": "아래 앱게이",
+   "use": "호칭"
+  },
+  {
+   "text": "찐게이들 에게만 질문해볼게",
+   "use": "호칭"
+  },
+  {
+   "text": "드라이버 5도 이상 쓰는 애들 모두 게이",
+   "use": "조롱"
+  },
+  {
+   "text": "게이IP 갤러리",
+   "use": "조롱"
+  },
+  {
+   "text": "섬진강 재첩 사서 국끼리무본 게이 잇노?",
+   "use": "호칭"
+  },
+  {
+   "text": "잇팁게이들은 방청소 잘 하고 삼?",
+   "use": "호칭"
+  },
+  {
+   "text": "게이들은",
+   "use": "호칭"
+  },
+  {
+   "text": "mr5 산 게이 있노",
+   "use": "호칭"
+  },
+  {
+   "text": "ㄹㅁ게이 카메라 가격",
+   "use": "호칭"
+  },
+  {
+   "text": "4k 카메라 게이 개웃기노 ㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋ",
+   "use": "호칭"
+  },
+  {
+   "text": "두려움 없는 삶에 대하여 읽어 본 게이?",
+   "use": "호칭"
+  },
+  {
+   "text": "네이버2억 게이 존나 추잡하네",
+   "use": "조롱"
+  },
+  {
+   "text": "안아줘요 게이 트페미들한테 물렸네",
+   "use": "조롱"
+  },
+  {
+   "text": "집에 그랜드 피아노 두는 게이 있음?",
+   "use": "호칭"
+  },
+  {
+   "text": "야간근무 시간에 취미생활하는 게이 있냐?",
+   "use": "호칭"
+  },
+  {
+   "text": "이런 노래 좋아하는 게이있냐????????",
+   "use": "호칭"
+  },
+  {
+   "text": "본인이 쓰는 씹게이 프레닷 프라우 세팅 및 설명 (내용김)",
+   "use": "조롱"
+  },
+  {
+   "text": "워존 메타 씹게이된거 확 느낌",
+   "use": "조롱"
+  },
+  {
+   "text": "A20 PRO 쓰는 갤럼 중에 몬헌 아웃랜더스 돌려본 게이 있음?",
+   "use": "호칭"
+  },
+  {
+   "text": "106.224 게이 있냐",
+   "use": "호칭"
+  },
+  {
+   "text": "광원 게이 ㅈㄴ 웃기네 ㅋㅋㅋ",
+   "use": "호칭"
+  },
+  {
+   "text": "자칭 해외주재원 게이 갑자기 어디갔노",
+   "use": "호칭"
+  },
+  {
+   "text": "FLOJ ESPORTS에서 GC선수 모집 (게이 불가)",
+   "use": "조롱"
+  },
+  {
+   "text": "왜 바스는 게이 취급임?",
+   "use": "조롱"
+  },
+  {
+   "text": "BBM모드 이거 쓰는 게이 있음??",
+   "use": "호칭"
+  },
+  {
+   "text": "혹시 이 ai 모드 써본 게이 있음?",
+   "use": "호칭"
+  },
+  {
+   "text": "이거 관심있는 게이 있노?",
+   "use": "호칭"
+  },
+  {
+   "text": "후시딘딘 게이 덕에 찻집 규칙을 바꾼자의 최후",
+   "use": "호칭"
+  },
+  {
+   "text": "방금 브레이ㅋ에서 이 리자몽 먹은 게이 혹시 챈러냐?",
+   "use": "호칭"
+  },
+  {
+   "text": "ㅋㅅ게이 인스타 뭐임?",
+   "use": "호칭"
+  },
+  {
+   "text": "게이 판별법",
+   "use": "조롱"
+  },
+  {
+   "text": "게이",
+   "use": "조롱"
+  },
+  {
+   "text": "친한 친구 있는데 게이같음..",
+   "use": "조롱"
+  },
+  {
+   "text": "아이폰은 게이들이 많이 쓰던데",
+   "use": "조롱"
+  },
+  {
+   "text": "아이폰 쓰는 놈들 중에 게이 많다더니",
+   "use": "조롱"
+  },
+  {
+   "text": "이 케이스 써본 게이 있냐",
+   "use": "호칭"
+  },
+  {
+   "text": "이거 다하면 게이?",
+   "use": "조롱"
+  },
+  {
+   "text": "씹 게이매매",
+   "use": "조롱"
+  },
+  {
+   "text": "라갤 토토못하는 엥뿌삐 카나비(게이베팅) 흥국승",
+   "use": "조롱"
+  },
+  {
+   "text": "역갤에 게이 진짜 많은듯",
+   "use": "조롱"
+  },
+  {
+   "text": "바라시타 게이 빌드 좋다",
+   "use": "조롱"
+  },
+  {
+   "text": "기동 메인 상남자 빌드 올라온 김에 기동 메인 게이 빌드도 올린다",
+   "use": "조롱"
+  },
+  {
+   "text": "왕눈 포팅 새 빌드 찾아준 게이 존나 고맙다",
+   "use": "호칭"
+  },
+  {
+   "text": "렐리 4팅크 세팅 해본 게이 있음?",
+   "use": "호칭"
+  },
+  {
+   "text": "알 부화시간 감소 세팅 해본 게이 있음?",
+   "use": "호칭"
+  },
+  {
+   "text": "게이 안될려고 에어컨 최대한 참는중",
+   "use": "조롱"
+  },
+  {
+   "text": "시원해지기 하루전 설치한 게이.gif",
+   "use": "호칭"
+  },
+  {
+   "text": "냉매보충 게이 궁금한거물어봐라",
+   "use": "호칭"
+  },
+  {
+   "text": "윈도우핏 1 쓰는 게이 혹시 있을까 나 함만 도와줘",
+   "use": "호칭"
+  },
+  {
+   "text": "벌써 24시간 트는 게이 있냐?",
+   "use": "호칭"
+  },
+  {
+   "text": "보일러 잘아는 게이 있냐",
+   "use": "호칭"
+  },
+  {
+   "text": "보일러 << 이제 슬슬 이거 틀어도 게이 아니지??",
+   "use": "조롱"
+  },
+  {
+   "text": "지금 롱패딩 입어도 게이 아니지?",
+   "use": "조롱"
+  },
+  {
+   "text": "아아 50:1게이야 보고싶다",
+   "use": "호칭"
+  },
+  {
+   "text": "이새끼 진짜 게이임?",
+   "use": "조롱"
+  },
+  {
+   "text": "보험 가입되있는거 평가좀 해달라고했던 게이 증권다시올림",
+   "use": "호칭"
+  },
+  {
+   "text": "크브 납지 넣어따 뺐다 알아봐준다는 게이",
+   "use": "호칭"
+  },
+  {
+   "text": "전에 허리 부담보 다 뚫린 게이 있었자나?",
+   "use": "호칭"
+  },
+  {
+   "text": "고양이 게이 존나 웃기노",
+   "use": "호칭"
+  },
+  {
+   "text": "최근 ems로 택배 받아본 게이 있냐",
+   "use": "호칭"
+  },
+  {
+   "text": "복숭아명나방 키우는법 아는 게이 있냐",
+   "use": "호칭"
+  },
+  {
+   "text": "무세척 에브로 레진 피규어 도색해본 게이 있음?",
+   "use": "호칭"
+  },
+  {
+   "text": "밑에 카구라 게이 참고 ㄱ",
+   "use": "호칭"
+  },
+  {
+   "text": "이 장식장 써본 게이 있음?",
+   "use": "호칭"
+  },
+  {
+   "text": "게이 아님",
+   "use": "조롱"
+  },
+  {
+   "text": "피규어 만들다가 사망한 게이 레딧 반응",
+   "use": "호칭"
+  },
+  {
+   "text": "수비올 회사 다녀본 게이 있음?",
+   "use": "호칭"
+  },
+  {
+   "text": "기존에 수첩형 상장형도 발급안받은 게이",
+   "use": "호칭"
+  },
+  {
+   "text": "공조산기 필기 공부중인 게이 있냐",
+   "use": "호칭"
+  },
+  {
+   "text": "념글 전기소통 게이 보니깐 암울하네",
+   "use": "호칭"
+  },
+  {
+   "text": "경기인력개발원 원서 넣었는데 여기 다녀본 게이 있어?",
+   "use": "호칭"
+  },
+  {
+   "text": "소방안전교육사 치룬 게이 있나",
+   "use": "호칭"
+  },
+  {
+   "text": "제조업 환경관리 하는 게이 없음?",
+   "use": "호칭"
+  },
+  {
+   "text": "ㄷㅅ 전기기사 실기 pdf있는 게이 있냐",
+   "use": "호칭"
+  },
+  {
+   "text": "이거 질문글 올린 게이 틀린거 같다",
+   "use": "호칭"
+  },
+  {
+   "text": "다떨어지고 271 준비해야되는 막학기 전공자 게이 있냐…",
+   "use": "호칭"
+  },
+  {
+   "text": "게이 채점 발뻗 가능?",
+   "use": "호칭"
+  },
+  {
+   "text": "우리 소방전기 게이 귀엽노ㅋㅋ",
+   "use": "호칭"
+  },
+  {
+   "text": "우유 빠진 바리덱 아는 게이 있음?",
+   "use": "호칭"
+  },
+  {
+   "text": "버번 게이 게이야",
+   "use": "호칭"
+  },
+  {
+   "text": "아마하간 구운몽 완성하려는 게이 있음??",
+   "use": "호칭"
+  },
+  {
+   "text": "주052 가본 게이 있냐",
+   "use": "호칭"
+  },
+  {
+   "text": "갑자기 라떼 판수박아서 세줄땄는데 대리로 몰린 게이 생각나네",
+   "use": "호칭"
+  },
+  {
+   "text": "제니집 립밤 써본 게이 있어?",
+   "use": "호칭"
+  },
+  {
+   "text": "홈화면 고트(반박시 게이)",
+   "use": "조롱"
+  },
+  {
+   "text": "로드스터빠는새끼들 = 씹게이",
+   "use": "조롱"
+  },
+  {
+   "text": "10게이",
+   "use": "조롱"
+  },
+  {
+   "text": "겁쟁이 게이 하남자",
+   "use": "조롱"
+  },
+  {
+   "text": "게이: 케이의 다른 이름으로 도우에 대한 집착이 유별라 붙은 별명.",
+   "use": "조롱"
+  },
+  {
+   "text": "게이;;",
+   "use": "조롱"
+  },
+  {
+   "text": "게이? 상남자?",
+   "use": "조롱"
+  },
+  {
+   "text": "게이 아니다 ㅇㅇ",
+   "use": "조롱"
+  },
+  {
+   "text": "타릭(서포터) - 흔히 '게이'라고 부르는 챔피언.",
+   "use": "조롱"
+  },
+  {
+   "text": "게이 라고 두글자 쓰면 되는걸 길게도 쓰네",
+   "use": "조롱"
+  },
+  {
+   "text": "내 기준 게이. 무조건 크리드어벤투스 뿌리자",
+   "use": "조롱"
+  },
+  {
+   "text": "우산 써도 게이래",
+   "use": "조롱"
+  },
+  {
+   "text": "게이 소리 들을까봐",
+   "use": "조롱"
+  },
+  {
+   "text": "처음으로 필파워니 뭐니 이것저것 보다가 내꺼 패딩 검색했는데 필파워 550 정도라고 나오는데 이게 게이들 기준미달이란거보고 충격받음 난 개따듯했는데ㅋㅋ",
+   "use": "호칭"
+  },
+  {
+   "text": "음료에 빨대 쓰는 놈 게이 맞음",
+   "use": "조롱"
+  },
+  {
+   "text": "최근 몇 달 전인가? 중계글 보고 처음엔 호기심 반, 똥게이야 게이게이야 하면서 놀리려는거 반으로 보러 간거였는데",
+   "use": "호칭"
+  },
+  {
+   "text": "근데 게이 투톱딸깍류 막기 빡세지 않음??",
+   "use": "조롱"
+  },
+  {
+   "text": "게이 소리 쳐먹어도 화장도 하고 있음",
+   "use": "조롱"
+  },
+  {
+   "text": "인게임 모델뜬 와파린-사막녀-몬3-게이 일러랑 비교하면 차이가 나긴함",
+   "use": "조롱"
+  },
+  {
+   "text": "읍읍 정은 아델 3인가챠에 대검 게이 배포",
+   "use": "호칭"
+  },
+  {
+   "text": "위에 실험해준 게이 영상 보면",
+   "use": "호칭"
+  },
+  {
+   "text": "분발하지 마라! 유게이!",
+   "use": "호칭"
+  },
+  {
+   "text": "그게 아니라 왜 북유게이들을 레딧으로 데려가냐고 글쓴이가 주장하고 싶어하는 것 같은데.",
+   "use": "호칭"
+  },
+  {
+   "text": "근데 잉국 남성들은 게이처럼 절대 안 보이려고 비 쏟아져도 우산도 안 쓰고",
+   "use": "조롱"
+  },
+  {
+   "text": "게이 하던가",
+   "use": "호칭"
+  },
+  {
+   "text": "그 뒤에 바로 게이 천체 나스 3단콤을 박아.",
+   "use": "조롱"
+  },
+  {
+   "text": "일단 많은 게이가 볼 수 있게 개추 부탁부터 할게",
+   "use": "호칭"
+  },
+  {
+   "text": "레깅스 입으면 게이 같은 느낌이 듦",
+   "use": "조롱"
+  },
+  {
+   "text": "로카티 입는 게이 있노?",
+   "use": "호칭"
+  },
+  {
+   "text": "미국에서 남자가 이런옷을 입으면 게이",
+   "use": "조롱"
+  },
+  {
+   "text": "1) 게이",
+   "use": "조롱"
+  },
+  {
+   "text": "약속 장소에서 쟌니뎁 게이 제외 나머지 게이들은 다 처음",
+   "use": "호칭"
+  },
+  {
+   "text": "남자는 저런거 신으면 게이 아닌가요",
+   "use": "조롱"
+  },
+  {
+   "text": "토앤토 남자가 신으면 게이 같음",
+   "use": "조롱"
+  },
+  {
+   "text": "화장이 '티나버리는' 게이 같은 이미지 줄까봐 그럴텐데",
+   "use": "조롱"
+  },
+  {
+   "text": "워치프 나오자마자 십게이 국가로 알려진 이러쿼이.",
+   "use": "조롱"
+  },
+  {
+   "text": "번역해서 나르던 게이 고맙다.",
+   "use": "호칭"
+  },
+  {
+   "text": "만약 이 선택지에서 본인이 게이 라면 2번 선택지인 양념장을,",
+   "use": "조롱"
+  },
+  {
+   "text": "만든 게이",
+   "use": "호칭"
+  },
+  {
+   "text": "반박 시 게이 말이 맞고,",
+   "use": "호칭"
+  },
+  {
+   "text": "(게이 아님)",
+   "use": "조롱"
+  },
+  {
+   "text": "잘하고 착하고 너랑해줌 ㅡ> 게이 or 여미새",
+   "use": "조롱"
+  },
+  {
+   "text": "W.I.A 콜라보였노 ... 이거 있는 게이 있냐",
+   "use": "호칭"
+  },
+  {
+   "text": "게이 색상밖에 안내줌 검은색 어디감;;",
+   "use": "조롱"
+  },
+  {
+   "text": "요즘 론 새끼들 fob게이플레이 존나 꼴보기 싫어서",
+   "use": "조롱"
+  },
+  {
+   "text": "사리는, 소위 게이플레이 경향이 강해질거고",
+   "use": "조롱"
+  },
+  {
+   "text": "초반에 게이무빙 치길래 이거때메 공포물인줄",
+   "use": "조롱"
+  },
+  {
+   "text": "게이는 화염병 몇번맞더니 ai는 유용한 도구따리",
+   "use": "조롱"
+  },
+  {
+   "text": "이맵은 부쉬에서 미듐들이 깔짝 헐다운 싸움을 하는 동안 풍차와 우측 언덕에서 헤비+돌대가리 미듐들이 게이스러운 해치 따기를 하는 것이 정배인데",
+   "use": "조롱"
+  },
+  {
+   "text": "이 빌드는 명검 만 쓰는 빌드기 때문에 이상한 표식데글같은 실전성 개떨어진 게이빌드 안씀",
+   "use": "조롱"
+  },
+  {
+   "text": "vs브레통전 게이빌드",
+   "use": "조롱"
+  },
+  {
+   "text": "빌드 올려준 게이 ㄳ",
+   "use": "호칭"
+  },
+  {
+   "text": "맘 착한 게이 ㅅㅌㅊ?",
+   "use": "호칭"
+  },
+  {
+   "text": "지금 물리듣는 게이",
+   "use": "호칭"
+  },
+  {
+   "text": "게이 될 거 같아",
+   "use": "조롱"
+  },
+  {
+   "text": "알려줄 게이 구함 거북이 은신처 풀네임",
+   "use": "호칭"
+  },
+  {
+   "text": "96게이는 출력 자체가 딸리는 느낌이야",
+   "use": "호칭"
+  },
+  {
+   "text": "이 게이 댓글보고 하나 더 말하자면 윗댓글에서 말한 물경력 n년차 너의 사수는 저 회사에 붙어있는 이유는 딴 게 아님.",
+   "use": "호칭"
+  },
+  {
+   "text": "세일할 때 못산다고 하소연했던 게이",
+   "use": "호칭"
+  },
+  {
+   "text": "둘 다 먹어본 게이 손?!!",
+   "use": "호칭"
+  },
+  {
+   "text": "도수도 46이고 가격도 8만원 아래인데 정보 아는 게이 있노",
+   "use": "호칭"
+  },
+  {
+   "text": "난 반다나랑 바라클라바 올빼미 게이는 바라클라바랑 모자 득",
+   "use": "호칭"
+  },
+  {
+   "text": "그리고 님이 하는 건 존잘 아니면 해봤자 씹게이 되고 여자들도 졸라 싫어함ㅋㅋㅋ",
+   "use": "조롱"
+  },
+  {
+   "text": "일단 저는 게이 아니고요",
+   "use": "조롱"
+  },
+  {
+   "text": "현대 무역센터점에서 팝업중이라고 알려준 게이 고맙다.",
+   "use": "호칭"
+  },
+  {
+   "text": "다행히 전기 관련업에 종사하는 한 게이가 구피천 톡방에 있었던 관계로",
+   "use": "호칭"
+  },
+  {
+   "text": "서양은 에겐은 게이 빼고는 남자 취급 안 해줘서",
+   "use": "조롱"
+  },
+  {
+   "text": "포: 백룡 정체 밈, 게이 밈",
+   "use": "조롱"
+  },
+  {
+   "text": "게이냐",
+   "use": "조롱"
+  },
+  {
+   "text": "밑에 게이 글처럼 창2개 만들고 취소표 1개씩 나올때 마다 경쟁하기",
+   "use": "호칭"
+  },
+  {
+   "text": "게이 / 씹게이",
+   "use": "조롱"
+  },
+  {
+   "text": "게이 같아보이는거 말고",
+   "use": "조롱"
+  },
+  {
+   "text": "솔직히 전기차는 \"기생 오라버니나 타는\" \"게이같은\" 자동차라는 용접 마스크 정도의 색안경이 있었다 나는",
+   "use": "조롱"
+  },
+  {
+   "text": "뭐입을지 고민하는 내 모습이 너무 게이 같다고 생각한 적이 있다.",
+   "use": "조롱"
+  },
+  {
+   "text": "나를 만나고 상남자가 10게이가 되는 중^^!",
+   "use": "조롱"
+  },
+  {
+   "text": "후시구로와 영수증 게이의 상남자 대결-주술회전 사멸회유 11화",
+   "use": "조롱"
+  },
+  {
+   "text": "게이야 음해하지 마라",
+   "use": "호칭"
+  },
+  {
+   "text": "게이마냥 안맞는다고 하지말고 상남자답게 글부터 써라.",
+   "use": "조롱"
+  },
+  {
+   "text": "이렇게 말하니까 졸라십게이같네 저 상남자입니다.",
+   "use": "조롱"
+  },
+  {
+   "text": "커밍0ㅏ웃이 아니라 상남자 밈 때문에 뭐만 하면 게이소리 듣는 김독자. 썬크림만 발라도 너 게이냐 소리를 듣는 야생의 남고..",
+   "use": "조롱"
+  },
+  {
+   "text": "ㄹㅇ 나 예전에 소개팅 받았는데 게이 같다고 하는겨 근데 걍",
+   "use": "조롱"
+  },
+  {
+   "text": "씹게이들만 먹는 음식 Best 5",
+   "use": "조롱"
+  },
+  {
+   "text": "우린 선크림만 대놓고 발라도 게이새끼냐고 조롱당하는댜;;",
+   "use": "조롱"
+  },
+  {
+   "text": "나 거의 뭐... 선크림바르면 게이되는줄아는 멍청한 미국백인헤남처럼 사는중",
+   "use": "조롱"
+  },
+  {
+   "text": "선크림 대체 왜 바르냐 게이같이 완전 반전이네 ㅋㅋㅋㅋ",
+   "use": "조롱"
+  },
+  {
+   "text": "양산은 게이의 상징이라던 서양 남자들 근황...",
+   "use": "조롱"
+  },
+  {
+   "text": "본인이 상남자인지 게이인지 재미로 알아보기",
+   "use": "조롱"
+  },
+  {
+   "text": "상남자특 vs 씹게이특",
+   "use": "조롱"
+  },
+  {
+   "text": "연애할때 씹게이 vs 상남자 차이",
+   "use": "조롱"
+  },
+  {
+   "text": "헬스장 게이 vs 상남자",
+   "use": "조롱"
+  },
+  {
+   "text": "게이 : 보안파견 다 깸. 상남자 : 이벤으로 얻는걸로 때우고 그딴 푸씨같은거 안 깸.",
+   "use": "조롱"
+  },
+  {
+   "text": "게이: 순살치킨. 황태해장국. 피자테두리 남김.",
+   "use": "조롱"
+  },
+  {
+   "text": "게이와는 거리가 먼 상남자? 시절 솔(fear.다이고)",
+   "use": "조롱"
+  },
+  {
+   "text": "학식게이한테 조언 좀 해주라",
+   "use": "호칭"
+  },
+  {
+   "text": "게이들이 생각하는 진정한 서민음식은 뭐냐?",
+   "use": "호칭"
+  },
+  {
+   "text": "저번 캠핑 간다고 추천 해달라한 게이임",
+   "use": "호칭"
+  },
+  {
+   "text": "밑에 부산간다는 게이를 위한 부산가이드",
+   "use": "호칭"
+  },
+  {
+   "text": "게이들아 이런거 해봤니",
+   "use": "호칭"
+  },
+  {
+   "text": "씹 게이 음식",
+   "use": "조롱"
+  },
+  {
+   "text": "게이 음식 목록.list",
+   "use": "조롱"
+  },
+  {
+   "text": "게이들은 시리얼 말아먹은것 중에 뭐가 제일 특이함?",
+   "use": "호칭"
+  },
+  {
+   "text": "싱글벙글 게이음식 정리",
+   "use": "조롱"
+  },
+  {
+   "text": "오느레 자취게이의 누릉이밥",
+   "use": "호칭"
+  },
+  {
+   "text": "직장인 게이들 맨날 선크림 바르냐?",
+   "use": "호칭"
+  },
+  {
+   "text": "남자가 선크림 바르면 게이라니",
+   "use": "조롱"
+  },
+  {
+   "text": "게이들도 후회 말고 꼭 발라라.",
+   "use": "호칭"
+  },
+  {
+   "text": "게이 특) 화장품 종류별로 구비해놓음",
+   "use": "조롱"
+  },
+  {
+   "text": "선크림은 옛날 제품같은거야 바르면 얼굴 허옇게 되고 게이같앗지만",
+   "use": "조롱"
+  },
+  {
+   "text": "\"선크림 대체 왜 바르냐 게이같이\"",
+   "use": "조롱"
+  },
+  {
+   "text": "요즘 밖에서 선크림 바르고다니는 남자들 게이아니냐? ㅉㅉ",
+   "use": "조롱"
+  },
+  {
+   "text": "남자 화장품쓰면 게이임??",
+   "use": "조롱"
+  },
+  {
+   "text": "핑크게이 봄웜라이트남",
+   "use": "조롱"
+  },
+  {
+   "text": "겁쟁이들을 위한 수익내는 십게이매매법",
+   "use": "조롱"
+  },
+  {
+   "text": "Theo와 함께 하는 스테이블 게이의 일상 (2) - StXble",
+   "use": "조롱"
+  },
+  {
+   "text": "밈코 2.5배에 팔거면 밈코 왜삼? 게이임?",
+   "use": "조롱"
+  },
+  {
+   "text": "생리만 시작하면 귀신같이 씹게이음식 베스트5 땡김",
+   "use": "조롱"
+  },
+  {
+   "text": "남자가 립밤바르고 핸드크림바르고 이랬는데 게이같다하면",
+   "use": "조롱"
+  },
+  {
+   "text": "혹시 핑크게이 바로핑 기억하시는 분...?",
+   "use": "조롱"
+  },
+  {
+   "text": "여자와 친해지기 위해서는 여성스러운게이같이 연기하면 된다는걸 깨달은 남자",
+   "use": "조롱"
+  },
+  {
+   "text": "아빠: 군인을 게이같이..",
+   "use": "조롱"
+  },
+  {
+   "text": "오쿠야스 근데 남자는 게이만 귀 뚫는 거 아니냐고 물어봄",
+   "use": "조롱"
+  },
+  {
+   "text": "게이형만나서오만원개창렬립밤바르고있네",
+   "use": "호칭"
+  },
+  {
+   "text": "리현상 립밤바르는게이 이거독합니다",
+   "use": "조롱"
+  },
+  {
+   "text": "근데 너무 게이같이 생겼어.. 라고 생각했는데",
+   "use": "조롱"
+  },
+  {
+   "text": "게이 칭구들아 게이 같이 더 처하자!",
+   "use": "호칭"
+  },
+  {
+   "text": "그저 핑크게이 블랙게이",
+   "use": "조롱"
+  },
+  {
+   "text": "#Object_Curriculum_Class 핑크게이",
+   "use": "조롱"
+  },
+  {
+   "text": "새벽한시에 차에서 게이 플레이리스트 최대크기로 틀어놓고 보드카 샷때리기.",
+   "use": "조롱"
+  },
+  {
+   "text": "등장하자마자 누가봐도나존나씹게이세요하고 립밤바르고",
+   "use": "조롱"
+  },
+  {
+   "text": "저녁식사아니고 립컨디셔너에5만원이라고 게이형…",
+   "use": "호칭"
+  }
+ ]
 }
 </script>
 
@@ -290,6 +1654,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Serif KR",
 const CONFIG = {
   article: { maxWidth: 600, fontSize: 15, lineHeight: 1.95 },
   // 첫 화면: 반전될 때까지 머무름. 그동안 스크롤(휠·터치·방향키)은 화면을 넘기지 않고 글자·반전 속도만 빠르게 한다
+  subtitle: '게이라는 단어, 어디까지 쓰일까?',
   intro: { steps: ['야', ',', '\n', '게', '이', '야'], typeInterval: 420, startDelay: 250, invertDelay: 700, boostPerScroll: 0.6, maxBoost: 4,
            startOn: ['pointermove', 'pointerdown', 'mousemove', 'mousedown', 'touchstart', 'wheel', 'keydown'] },
   // 세 번째 섹션의 두 번째 문장이 나타나는 지점 (섹션 상단이 화면 높이의 몇 배만큼 지나갔을 때)
@@ -299,19 +1664,22 @@ const CONFIG = {
   gateLine: 0.6,
   // types: 유형별 등장 비율. A 윈10 알림, B 포털 팝업, C 명품/공지, D 윈98 오류창, E 트레이 광고, F 찌라시(10%), G 윈7 알림창
   // stack: 같은 창이 계단처럼 겹쳐 뜰 확률(나머지는 한 장씩), cascade: 겹칠 때 장수 [최소, 최대]
+  // on: 이 중 하나라도 충족되면 그 단계 시작. click: 해당 번호 항목 클릭 / at: [요소, 화면 비율] 요소 윗변이 그 높이까지 / from: 전반부 진행률
+  // mode: 문구 비율. 2번 클릭 → 조롱 위주, 3번 클릭 → 호칭 위주, 4단계부터 섞임
   stages: [
-    { from: 0.00, interval: null, first: 0, max: 0 },                                    // 0 정상 기사 (1섹션)
-    { from: 0.18, interval: [6000, 9000], first: 1200, max: 1, size: [210, 260], stack: 0, cascade: [1, 1],
-      zones: ['br'], types: { A: 1 } },                                                    // 1 우측 하단 1개, 닫기 깜빡임
-    { from: 0.35, interval: [4500, 6500], first: 1500, max: 3, size: [180, 260], stack: 0.15, cascade: [2, 3],
-      zones: ['br', 'br', 'bl', 'tr'], types: { A: .2, B: .15, C: .05, D: .15, E: .25, F: .1, G: .1 } },
-    { from: 0.55, interval: [2800, 4000], first: 900, max: 8, size: [160, 280], stack: 0.3, cascade: [2, 5],
-      zones: ['br', 'bl', 'tr', 'tl', 'center'], types: { A: .1, B: .15, C: .15, D: .2, E: .15, F: .1, G: .15 } },
-    { from: 0.80, interval: [1600, 2600], first: 500, max: 20, size: [150, 300], stack: 0.4, cascade: [3, 7],
-      zones: ['random', 'random', 'center'], types: { A: .1, B: .15, C: .15, D: .2, E: .15, F: .1, G: .15 } },
-    { from: 0.97, interval: [600, 1100], first: 200, max: 50, size: [140, 300], stack: 0.5, cascade: [3, 10],
-      zones: ['random'], types: { A: .1, B: .15, C: .15, D: .2, E: .15, F: .1, G: .15 } }
+    { on: [], interval: null, first: 0, max: 0 },                                         // 0 정상 기사
+    { on: [{ at: ['#s2 .col', 0.5] }, { click: 2 }], interval: [3500, 5500], first: 900, max: 2, size: [190, 260], stack: 0, cascade: [1, 1],
+      zones: ['br', 'br', 'bl', 'tr'], types: { A: .35, D: .25, E: .25, G: .15 } },          // 1 '인터넷과 주변 일상에서~' 화면부터: 귀퉁이에 하나씩 (첫 창 닫기 깜빡임)
+    { on: [{ click: 3 }, { at: ['#s3', 0.5] }], interval: [2200, 3600], first: 400, max: 4, size: [170, 270], stack: 0.15, cascade: [2, 3],
+      zones: ['br', 'bl', 'tr', 'tl'], types: { A: .2, B: .15, C: .05, D: .2, E: .2, F: .1, G: .1 } }, // 2 3번 클릭 또는 세 번째 섹션 진입
+    { on: [{ at: ['#s3', -0.4] }], interval: [1600, 2600], first: 600, max: 8, size: [160, 280], stack: 0.3, cascade: [2, 5],
+      zones: ['br', 'bl', 'tr', 'tl', 'center'], types: { A: .1, B: .15, C: .15, D: .2, E: .15, F: .1, G: .15 } }, // 3 세 번째 섹션
+    { on: [{ at: ['#s4', 0.65] }], interval: [350, 700], first: 100, max: 28, size: [150, 300], stack: 0.5, cascade: [3, 7],
+      zones: ['random', 'random', 'center'], types: { A: .1, B: .15, C: .15, D: .2, E: .15, F: .1, G: .15 } }, // 4 인터뷰 문단 시작: 많이
+    { on: [{ from: 0.97 }], interval: [250, 500], first: 100, max: 50, size: [140, 300], stack: 0.5, cascade: [3, 10],
+      zones: ['random'], types: { A: .1, B: .15, C: .15, D: .2, E: .15, F: .1, G: .15 } }   // 5 화면 점령 직전
   ],
+  mix: { mock: { 조롱: .85, 호칭: .15 }, call: { 조롱: .15, 호칭: .85 }, mix: { 조롱: .5, 호칭: .5 } },
   step: [14, 24], copyGap: 45,
   // 마지막 문단 이후 → 빈 칸부터 화면 전체를 메움
   takeover: { duration: 2600, interval: [45, 85], perTick: 1, cell: 120, max: 420, size: [150, 300], stack: 0.5, cascade: [3, 8], copyGap: 22,
@@ -323,24 +1691,20 @@ const CONFIG = {
     temporary: '※ 방금 팝업에 나온 문구는 개발용 임시 데이터입니다. 실제 수집한 용례가 입력되면 이 자리에 해당 안내가 표시됩니다.'
   },
   chrome: {
-    windowTitles: [':: 알림센터 :: - 웹 페이지 대화 상자', ':: 이벤트 안내 :: - 웹 페이지 대화 상자', ':: 공지 :: - 웹 페이지 대화 상자', ':: 새 소식 :: - 웹 페이지 대화 상자', ':: 오늘의 운세 :: - 웹 페이지 대화 상자'],
-    b1Left: ['알림센터', '커뮤니티', '친구찾기'], b1Right: ['추천메시지', 'HOT', 'NEW'],
-    b2Kicker: ['프리미엄', '회원 전용', '깜짝'], b2Badge: ['제2회', 'HOT', 'D-1'],
+    windowTitles: [':: 알림 :: - 웹 페이지 대화 상자', ':: 메시지 :: - 웹 페이지 대화 상자', ':: 새 메시지 :: - 웹 페이지 대화 상자', ':: 시스템 :: - 웹 페이지 대화 상자', ':: 확인 :: - 웹 페이지 대화 상자'],
     toastSource: '웹 알림 • 알 수 없는 사이트',
-    b1Box: ['지금 바로 확인하세요', '놓치면 후회!', '클릭하세요'],
-    eLabels: ['AD', '광고', '광고 | 특별한 혜택', '오늘의 혜택'], eCta: '바로가기 ›',
-    fBurst: ['본격!', '주목!', '긴급!', '특가!'],
-    gTitle: '알림창', gButtons: ['무료입장', '지금 확인', '바로 입장'],
+    eLabels: ['알림', '새 메시지', '시스템 알림'],
+    gTitle: '알림창', gButtons: ['확인', '닫기'],
     dTitles: ['오류', '경고', '주의', '시스템 오류', '알림', '확인'],
     dButtons: [['확인'], ['예', '아니요'], ['다시 시도', '취소'], ['확인', '취소', '무시'], ['예', '아니요', '취소']],
     once: '한번만 창 띄우기', today: '오늘 하루 이 창을 열지 않음', day: '하루동안 이 창을 열지 않음',
-    more: '자세히보기 »', pill: '◉ 자세히 보기', close: 'CLOSE', ok: '확인', shut: '닫기'
+    close: 'CLOSE', ok: '확인', shut: '닫기'
   }
 };
 
 /* ═════════════ 데이터 ═════════════ */
 const DATA = JSON.parse(document.getElementById('popupPhrases').textContent);
-const PHRASES = DATA.items.map(x => typeof x === 'string' ? { text: x } : x).filter(x => x && x.text);
+const PHRASES = DATA.items.map(x => typeof x === 'string' ? { text: x } : x).filter(x => x && x.text).map(x => ({ ...x, use: x.use === '호칭' ? '호칭' : '조롱' }));
 
 /* ═════════════ 레이아웃 값 적용 ═════════════ */
 for (const a of document.querySelectorAll('.article')) {
@@ -367,6 +1731,28 @@ for (const s of CONFIG.intro.steps) {
   if (s === '\n') { shout.appendChild(document.createElement('br')); continue; }
   const sp = el('span', s === '게' || s === '이' ? 'g' : null, s); shout.appendChild(sp); steps.push(sp);
 }
+// 소제목을 첫 글자 ‘야’ 위에 붙이고, ‘야’ 폭에 딱 맞게 글자 크기·자간을 맞춘다
+const firstCh = steps[0], sub = el('span', 'sub');
+CONFIG.subtitle.split(/(게이)/).forEach(t => sub.append(t === '게이' ? el('span', 'g', t) : t));
+firstCh.classList.add('first-ch'); firstCh.appendChild(sub);
+function fitSub() {
+  const r = document.createRange(); r.setStart(firstCh.firstChild, 0); r.setEnd(firstCh.firstChild, firstCh.firstChild.length);
+  const target = r.getBoundingClientRect().width;
+  sub.style.letterSpacing = '0'; sub.style.fontSize = '100px';
+  const natural = sub.getBoundingClientRect().width;
+  const fit = 100 * target / natural, fs = Math.max(12, Math.min(24, fit));
+  sub.style.fontSize = fs + 'px';
+  const w = sub.getBoundingClientRect().width, n = [...CONFIG.subtitle].length;
+  if (fit >= 12) {                           // ‘야’ 폭에 양끝을 맞춤
+    const gap = (target - w) / Math.max(1, n - 1);
+    sub.style.letterSpacing = gap.toFixed(2) + 'px';
+    sub.style.left = '0';
+  } else {                                   // 화면이 좁으면 ‘야’를 가운데 두고 좌우로
+    sub.style.left = ((target - w) / 2).toFixed(1) + 'px';
+  }
+}
+fitSub(); addEventListener('resize', fitSub);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitSub);
 // 흰 화면에서 대기 → 첫 인터랙션(마우스 움직임·클릭·터치·휠·키)에 시작 → 다 나오면 반전
 // 인트로가 끝날 때까지는 스크롤을 잠가 흰 화면의 기사가 먼저 보이지 않게 한다
 document.documentElement.style.overflow = 'hidden';
@@ -450,12 +1836,11 @@ function head(e, cls, base) {
 }
 
 // TYPE A — 윈도우 10 알림 (우측 하단 토스트)
-const SMILEY = '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="#FFCC33" stroke="#E0A800"/><path d="M11 15c0-2.5 3.6-2.5 3.6 0 0-2.5 3.6-2.5 3.6 0 0 2.2-3.6 4.4-3.6 4.4S11 17.2 11 15zM21.4 15c0-2.5 3.6-2.5 3.6 0 0-2.5 3.6-2.5 3.6 0 0 2.2-3.6 4.4-3.6 4.4S21.4 17.2 21.4 15z" fill="#E0245E"/><path d="M12 24c4 5 12 5 16 0" stroke="#7a4a00" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+const AVATAR = '<svg viewBox="0 0 40 40"><rect width="40" height="40" fill="#CFD8E3"/><circle cx="20" cy="15" r="7.5" fill="#8A9BB0"/><path d="M5 40c1-10 7.5-14.5 15-14.5S34 30 35 40z" fill="#8A9BB0"/></svg>';
 function buildA(e) {
   const p = el('div', 'pp pa'), top = el('div', 'pa-top'), av = el('div', 'pa-av'), tx = el('div');
-  av.innerHTML = SMILEY;
+  av.innerHTML = AVATAR;
   const t = head(e, 'pa-t', 1.15);
-  if (Math.random() < .5) t.insertBefore(el('span', 'hrt', ' ♥'), t.querySelector('.meta'));
   tx.append(t, el('div', 'pa-src', C.toastSource));
   top.append(av, tx);
   p.append(top, btn('pa-close x', C.shut));
@@ -465,17 +1850,15 @@ function buildA(e) {
 // TYPE B — 2000년대 포털 팝업 (교육센터형 / 이벤트형)
 function buildB(e) {
   if (Math.random() < .5) {
-    const b = el('div', 'xp-in b1'), top = el('div', 'b1-top');
-    top.append(el('b', null, pick(C.b1Left)), el('span', null, pick(C.b1Right)));
+    const b = el('div', 'xp-in b1');
     const h = head(e, 'b1-h hv', 1.9); h.style.color = pick(['#D0021B', '#1B2F7A', '#C2185B']);
-    const box = el('div', 'b1-box'); box.append(el('span', null, pick(C.b1Box)), btn('more', C.more));
     b.style.textAlign = pick(['left', 'center']);
-    b.append(top, h, box);
+    b.append(h, btn('cls-btn sys-ok x', C.ok));
     return xpWindow(b, checkFoot('ft-blue', C.once, btn('sx x', '✕')));
   }
   const b = el('div', 'xp-in b2'), h = el('div', 'b2-h hv');
-  h.append(head(e, null, 1), el('span', 'b2-badge', pick(C.b2Badge)));
-  b.append(el('div', 'b2-k', pick(C.b2Kicker)), h, btn('pill', C.pill));
+  h.append(head(e, null, 1));
+  b.append(h, btn('cls-btn sys-ok x', C.ok));
   return xpWindow(b, checkFoot('ft-gray', C.today, btn('close x', C.close)));
 }
 
@@ -483,7 +1866,7 @@ function buildB(e) {
 function buildC(e) {
   if (Math.random() < .5) {
     const b = el('div', 'xp-in c1');
-    b.append(el('div', 'c1-a', '★ ★ ★'), head(e, 'c1-big brush', 2.7));
+    b.append(head(e, 'c1-big brush', 2.7));
     return xpWindow(b, checkFoot('ft-beige', C.once, btn('cls-btn x', C.ok)));
   }
   const b = el('div', 'xp-in c2'), tool = el('div', 'c2-tool');
@@ -529,9 +1912,8 @@ function buildE(e) {
   const bar = el('div', 'pe-bar ' + sk.bar);
   bar.append(el('span', null, pick(C.eLabels)), btn('x', '✕'));
   const body = el('div', 'pe-body ' + sk.cls);
-  if (Math.random() < .6) body.append(el('div', 'pe-rib', randi(1, 9) * 5 + 4 + '%'));
   const h = head(e, 'pe-h hv', 1.7); h.style.color = sk.h;
-  body.append(h, el('span', 'pe-cta', C.eCta));
+  body.append(h);
   p.append(bar, body);
   return p;
 }
@@ -544,19 +1926,12 @@ const F_SKINS = [
   { frame: '#F5C400', bg: '#E2231A', h: '#FFF35C', bot: '#111111' },
   { frame: '#E2231A', bg: '#FFF35C', h: '#111111', bot: '#E2231A' }
 ];
-const BURST = (fill, txt) => {
-  const pts = [];
-  for (let i = 0; i < 24; i++) { const a = i / 24 * Math.PI * 2, r = i % 2 ? 28 : 40; pts.push((50 + Math.cos(a) * r * 1.2).toFixed(1) + ',' + (40 + Math.sin(a) * r).toFixed(1)); }
-  return `<svg viewBox="0 0 100 80"><polygon points="${pts.join(' ')}" fill="${fill}" stroke="#111" stroke-width="2"/><text x="50" y="47" text-anchor="middle" font-family="Black Han Sans, sans-serif" font-size="21" fill="#fff" stroke="#111" stroke-width="1">${txt}</text></svg>`;
-};
 function buildF(e) {
   const sk = pick(F_SKINS), p = el('div', 'pp pf');
   p.style.background = sk.frame;
   const inner = el('div', 'pf-in'); inner.style.background = sk.bg;
-  const burst = el('div', 'pf-burst'); burst.innerHTML = BURST(pick(['#E2231A', '#1F4FBF', '#111']), pick(C.fBurst));
   const h = head(e, 'pf-h hv', 1.75); h.style.color = sk.h;
-  const bot = el('div', 'pf-bot', '★ ★ ★ ★ ★'); bot.style.background = sk.bot;
-  inner.append(burst, h, bot);
+  inner.append(h);
   p.append(btn('pf-x x', '✕'), inner);
   return p;
 }
@@ -566,19 +1941,29 @@ function buildG(e) {
   const p = el('div', 'pp pg'), bar = el('div', 'pg-bar');
   bar.append(el('i', 'pg-ic'), el('span', null, C.gTitle), btn('pg-x x', '✕'));
   const b = el('div', 'pg-in');
-  b.append(el('div', 'pg-live', '(LIVE)'));
   const h = head(e, 'pg-h', 1.25); h.style.color = pick(['#1F5FD1', '#E2231A', '#2E8B2E']);
-  if (Math.random() < .5) h.classList.add('pg-mark');
-  b.append(h, btn('pg-btn x', pick(C.gButtons)));
+  b.append(h, btn('cls-btn sys-ok x', pick(C.gButtons)));
   p.append(bar, b);
   return p;
 }
 const BUILD = { A: buildA, B: buildB, C: buildC, D: buildD, E: buildE, F: buildF, G: buildG };
 
-function makePopup(cfg) {
-  const type = pickW(cfg.types);
-  const w = Math.round(Math.min(rand(cfg.size[0], cfg.size[1]), innerWidth - 16));
-  const p = BUILD[type](pick(PHRASES));
+let lastType = '';
+const bags = { 조롱: [], 호칭: [] };
+function nextPhrase() {   // 지금 모드의 비율로 조롱/호칭을 고르고, 각 묶음은 한 바퀴 다 쓴 뒤 다시 섞는다
+  let use = pickW(CONFIG.mix[mode]);
+  if (!PHRASES.some(x => x.use === use)) use = use === '조롱' ? '호칭' : '조롱';
+  const bag = bags[use];
+  if (!bag.length) { bag.push(...PHRASES.filter(x => x.use === use)); for (let i = bag.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [bag[i], bag[j]] = [bag[j], bag[i]]; } }
+  return bag.pop();
+}
+function makePopup(cfg, forced, wForced) {
+  let type = forced || pickW(cfg.types);
+  for (let t = 0; !forced && t < 4 && type === lastType && Object.keys(cfg.types).length > 1; t++) type = pickW(cfg.types);
+  lastType = type;
+  const w = wForced || Math.round(Math.min(rand(cfg.size[0], cfg.size[1]), innerWidth - 16));
+  const p = BUILD[type](nextPhrase());
+  p.dataset.t = type;
   p.style.width = w + 'px';
   p.style.fontSize = Math.max(10.5, Math.min(14, 12 * w / 230)).toFixed(2) + 'px';   // 내용 글자는 창 크기에 비례 (최소 10.5px)
   return p;
@@ -619,7 +2004,7 @@ function cascade(cfg, x, y, alive) {
   for (let i = n - 1, k = 0; i >= 0; i--, k++) {
     const put = () => {
       if (!alive()) return;
-      const c = proto.cloneNode(true);
+      const c = i === 0 ? proto : makePopup(cfg, proto.dataset.t, w);   // 겹친 창마다 다른 문구
       c.style.left = Math.round(x + dx * i) + 'px'; c.style.top = Math.round(y + dy * i) + 'px';
       c.style.zIndex = ++zTop;
       if (!firstShown) { c.classList.add('first'); firstShown = true; }
@@ -645,7 +2030,19 @@ function progress() {
   const end = gate.getBoundingClientRect().top + scrollY - innerHeight * CONFIG.gateLine;
   return (scrollY - st) / Math.max(1, end - st);
 }
-function stageFor(p) { let s = 0; CONFIG.stages.forEach((x, i) => { if (p >= x.from) s = i; }); return s; }
+// 단계 시작: on 조건 중 하나라도 충족되면 (단계는 되돌아가지 않는다)
+const clicked = new Set();
+let mode = 'mix';
+function stageFor(p) {
+  let s = 0;
+  CONFIG.stages.forEach((x, i) => {
+    const hit = x.on.some(c => c.click ? clicked.has(c.click)
+      : c.at ? document.querySelector(c.at[0]).getBoundingClientRect().top <= innerHeight * c.at[1]
+      : p >= c.from);
+    if (hit) s = i;
+  });
+  return s;
+}
 
 function schedule(d) { clearTimeout(timer); timer = setTimeout(tick, d); }
 function tick() {
@@ -664,7 +2061,7 @@ function onScroll() {
     if (s3.getBoundingClientRect().top <= -innerHeight * CONFIG.s3RevealAt) s3later.classList.add('on');
     if (phase !== 'running') return;
     const p = progress(), s = stageFor(p);
-    if (s > stage) { stage = s; schedule(CONFIG.stages[s].first); }   // 단계는 되돌아가지 않는다
+    if (s > stage) { stage = s; if (s >= 4) mode = 'mix'; schedule(CONFIG.stages[s].first); }   // 단계는 되돌아가지 않는다
     if (p >= 1) startTransition();
   });
 }
@@ -729,6 +2126,32 @@ function showBlue(skipDelays) {
   if (skipDelays) { dlg.classList.add('on'); note.classList.add('on'); return; }
   later(() => dlg.classList.add('on'), CONFIG.bluescreen.dialogDelay);
   later(() => note.classList.add('on'), CONFIG.bluescreen.dialogDelay + CONFIG.bluescreen.noteDelay);
+}
+
+/* ═════════════ 블루스크린: 조금만 내려도 안내문 바로 표시 ═════════════ */
+let bsTop = 0;
+function noteNow(e) {
+  if (phase !== 'done' || !bsod.classList.contains('on') || note.classList.contains('on')) return;
+  if (e.type === 'wheel' && e.deltaY <= 0) return;
+  if (e.type === 'keydown' && !['ArrowDown', 'PageDown', ' ', 'Spacebar', 'End'].includes(e.key)) return;
+  if (e.type === 'scroll' && scrollY <= bsod.offsetTop + 4) return;
+  dlg.classList.add('on'); note.classList.add('on');
+}
+for (const ev of ['wheel', 'touchmove', 'keydown', 'scroll']) addEventListener(ev, noteNow, { passive: true });
+
+/* ═════════════ 용례 항목 펼치기 ═════════════ */
+for (const u of document.querySelectorAll('.use')) {
+  const n = [...document.querySelectorAll('.use')].indexOf(u) + 1;
+  const toggle = () => {
+    const on = u.classList.toggle('on'); u.setAttribute('aria-expanded', on);
+    u.parentNode.querySelector('.tip')?.classList.add('gone');
+    if (on && (n === 2 || n === 3) && phase === 'running') {   // 2번: 조롱 표현, 3번: 호칭 표현 팝업 시작
+      clicked.add(n); if (stage < 4) mode = n === 2 ? 'mock' : 'call';
+      onScroll();
+    }
+  };
+  u.addEventListener('click', toggle);
+  u.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
 }
 
 /* ═════════════ Escape: 팝업 연출 종료 ═════════════ */
