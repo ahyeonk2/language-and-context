@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>야, 게이야!!</title>
+<meta name="claude:search" content="‘게이’라는 단어가 호칭과 조롱으로 남용되는 현상을 다루는 한국어 인터랙티브 기사. 화면을 가득 채운 ‘야, 게이야’로 시작해 한 화면씩 넘어가는 바탕체 기사 위로, 스크롤할수록 2000년대 포털 팝업과 윈도우 알림 같은 광고창이 늘어나 본문을 덮는다. 전원이 꺼지듯 검게 변한 뒤 블루스크린과 시스템 메시지 창이 뜨고, 파란 글씨의 후반부 기사로 이어진다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700;900&family=Black+Han+Sans&family=Nanum+Brush+Script&family=Nanum+Gothic:wght@400;700;800&display=swap">
+<style>
+/* VOICE   담백한 텍스트 기사 — 불쾌감은 오직 팝업의 반복과 침범에서 온다.
+   IDEA    2000년대 초 포털 팝업과 윈도우 알림이 읽던 글을 점령하고, 모니터가 '띡' 꺼진다.
+   PICTURE 인트로는 화면을 꽉 채운 ‘야, / 게이야’. 이후엔 팝업창들 자체가 그림.
+   COLOUR  #FFF 바탕 / #000 글자, 후반부는 #0000FF. 팝업만 구형 원색. 블루스크린 단색 #0000AA.
+   TYPE    본문 바탕체(Noto Serif KR·Batang). 팝업은 굴림·돋움 + 광고용 굵은 고딕·붓글씨. */
+:root{color-scheme:light;--bg:#FFFFFF;--ink:#000000;--blue:#0000FF}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:auto}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Serif KR","Batang","바탕","BatangChe","AppleMyungjo","Nanum Myeongjo",serif;overflow-x:clip;word-break:keep-all;overflow-wrap:break-word}
+</style>
+</head>
+<body>
+
+<style>
+.intro{height:100vh;height:100svh;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.shout{margin:0;font-weight:900;line-height:1;letter-spacing:-.04em;font-size:min(31vw,46vh);font-size:min(31vw,46svh);text-align:center}
+.shout span{visibility:hidden}
+.shout span.on{visibility:visible}
+</style>
+<section class="intro" aria-label="야, 게이야">
+  <p class="shout" id="shout" aria-hidden="true"></p>
+</section>
+
+<style>
+.article{font-size:var(--fs,15px);line-height:var(--lh,1.95)}
+.article p{margin:0 0 1.5em}
+.article p:last-child{margin-bottom:0}
+.col{width:100%;max-width:var(--mw,600px);margin:0 auto;padding:0 22px}
+.sec{min-height:100vh;min-height:100svh;display:flex;align-items:center}
+.sec-tall{height:200vh}
+.sticky{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center}
+.uses{list-style:none;margin:0 0 1.5em;padding:0}
+.uses li{margin:0 0 .35em}
+.later{opacity:0;transition:opacity .6s}
+.later.on{opacity:1}
+</style>
+<div class="article" id="firstHalf">
+  <section class="sec" id="s1"><div class="col">
+    <p>이 말을 듣고 어떤 생각이 먼저 드는가? 게이라는 단어는 일반적으로 남자 동성애자를 칭할 때 사용되는 말이다. 그러나 최근 일부 10대, 20대 사이에서는 ‘게이’라는 단어가 남자 동성애자의 뜻뿐만 아니라 남녀 불문 친밀감을 표현하는 단어로 사용되고 있다. 어째서 하필 ‘게이’라는 단어가 이러한 의미로 사용되기 시작했을까? 또 사람들은 언제, 어디서, 누구에게, 왜 이 말을 사용하는 것일까?</p>
+  </div></section>
+
+  <section class="sec" id="s2"><div class="col">
+    <p>인터넷과 주변 일상에서 수집한 500개의 용례를 바탕으로 이 ‘게이’라는 단어의 쓰임을 크게 세 가지로 나누어보았다.</p>
+    <ol class="uses">
+      <li>1. 남성 동성애자를 지칭하는 표현</li>
+      <li>2. 상대를 조롱하거나 면박을 주는 표현 (주로 남-남)</li>
+      <li>3. 성별과 성적 지향에 관계없이 상대를 부르는 호칭 (여자도 쓰고 들음)</li>
+    </ol>
+  </div></section>
+
+  <section class="sec-tall" id="s3"><div class="sticky"><div class="col">
+    <p>이해하기 어려운가? 불쾌한가? 우스운가? 혹은 너무 익숙해서 아무런 감흥도 없는가?</p>
+    <p class="later" id="s3later">누군가에게는 충격적인 표현이 다른 누군가에게는 그저 일상적인 말투에 불과할 뿐이다.</p>
+  </div></div></section>
+
+  <section class="sec" id="s4"><div class="col">
+    <p>이 게이라는 단어를 친밀감을 나타내는 일상적인 단어로 사용하는 사람들은 이 게이라는 단어를 어떻게 생각하고 있을까? 실제로 게이라는 단어를 사용하는 4명을 인터뷰한 결과 게이는 정말 아무 때나 사용할 수 있는 말이었지만, 아무에게나 사용할 수 있는 말은 아니었다. 상대는 충분히 친한 친구여야 했으며, 인터넷 문화를 어느 정도 이해하고 있는 사람이어야 했다.</p>
+    <p id="lastParagraph">왜 하필 ‘게이’라는 단어를 사용하느냐는 질문에는 특별한 이유가 없다는 답이 돌아왔다. 주변에서 사용하기 때문에 자신도 자연스럽게 사용하게 되었다는 것이다.</p>
+  </div></section>
+</div>
+
+<style>
+.bsod{display:none;background:#0000AA;align-items:center;justify-content:center;padding:24px 16px}
+.bsod.on{display:flex}
+.sysdlg{width:min(520px,100%);background:#C0C0C0;color:#000;border:2px solid;border-color:#FFFFFF #404040 #404040 #FFFFFF;box-shadow:1px 1px 0 #000;font-family:"Gulim","굴림","Dotum","돋움","Nanum Gothic",sans-serif;visibility:hidden}
+.sysdlg.on{visibility:visible}
+.sysdlg-bar{height:22px;background:#000080}
+.sysdlg-body{padding:22px 24px 24px;line-height:1.7}
+.sysdlg-q{margin:0;font-size:17px;font-weight:700}
+.sysdlg-note{margin:16px 0 0;font-size:14px;visibility:hidden}
+.sysdlg-note.on{visibility:visible}
+</style>
+<section class="bsod" id="bsod" aria-live="polite">
+  <div class="sysdlg" id="sysdlg" role="dialog" aria-label="상태 메시지">
+    <div class="sysdlg-bar"></div>
+    <div class="sysdlg-body">
+      <p class="sysdlg-q">별다른 이유도, 맥락도 없이 계속 들려오는 이 단어.<br>오히려 불쾌하진 않았는가?</p>
+      <p class="sysdlg-note" id="sysNote"></p>
+    </div>
+  </div>
+</section>
+
+<style>
+#secondHalf{color:var(--blue);padding:18vh 0 26vh}
+#secondHalf .lead{font-weight:700}
+#secondHalf .placeholder{opacity:.55}
+</style>
+<!-- 후반부 첫 문장 대안:
+     · 누군가의 정체성을 맥락 없이 남용하는 말투는 모두에게 유쾌하지 않다.
+     · 가볍게 건네는 말이 모든 사람에게 가볍게 받아들여지는 것은 아니다. -->
+<div class="article" id="secondHalf"><div class="col">
+  <p class="lead">소수자의 정체성을 나타내는 말을 무분별하게 사용하는 것은 누군가에게 불쾌감을 준다.</p>
+  <p class="placeholder">(사용자 인터뷰 실제 발화 내용 인용)</p>
+  <p class="lead">아무런 뜻 없이 쓴다는 것</p>
+  <p>언어의 전파력은 강력하다. 별다른 계기도, 명확한 이유도 없이 주변의 말투는 어느새 자신의 말투가 된다. 심지어 그 말을 사용하는 사람조차 자신이 왜 그 단어를 사용하는지 설명하지 못한다.</p>
+  <p>언어의 의미가 변화하고 확장되는 것은 자연스러운 현상이다. 그러나 자연스럽게 확산된 표현이라고 해서 그것을 무비판적으로 받아들여야 하는 것은 아니다.</p>
+  <p>‘게이(Gay)’라는 단어는 일반적으로 남성 동성애자를 지칭한다. 과거 영어권에서 ‘즐거운’, ‘쾌활한’이라는 뜻으로 사용되던 이 단어는 20세기 들어 성소수자 인권 운동에서 혐오가 섞인 ‘호모’라는 단어 대신 동성애자들이 스스로를 지칭하는 말로 사용하기 시작하면서 새로운 의미를 얻었다.</p>
+  <p>특별한 이유도 없이, 주변에서 사용한다는 이유만으로 누군가의 정체성을 장난의 소재로 삼는 일이 과연 필요한가.</p>
+  <p>친밀감을 표현할 수 있는 말은 많다. 친구를 놀리거나 불만을 표현하는 방법 역시 얼마든지 있다. 그중에서 굳이 ‘게이’여야 할 이유가 없다면, 이제는 그 말을 사용하지 않아도 되지 않을까.</p>
+  <p>악의가 없다는 것은 자신의 의도에 대한 설명일 뿐, 그 표현이 적절하다는 근거는 될 수 없다.</p>
+  <p>우리가 어떤 말을 사용할지 선택할 수 있다면, 사용하지 않을 수도 있다.</p>
+</div></div>
+
+<style>
+/* ── 팝업 공통: 크롬(타이틀바·버튼)은 px 고정, 내용은 창 너비에 비례하는 em ── */
+.pp{position:fixed;left:0;top:0;font-family:"Gulim","굴림","Dotum","돋움","Nanum Gothic","Apple SD Gothic Neo",sans-serif;line-height:1.3;user-select:none;word-break:keep-all;color:#000}
+.pp button{font-family:inherit;cursor:pointer;border-radius:0}
+.hv{font-family:"Black Han Sans","HY견고딕","Malgun Gothic",sans-serif;font-weight:400;letter-spacing:-.02em;line-height:1.15}
+.brush{font-family:"Nanum Brush Script","Gungsuh","궁서",serif;line-height:1}
+.srf{font-family:"Noto Serif KR","Batang",serif;font-weight:700}
+/* 윈도우 XP 창 */
+.xp{background:#ECE9D8;border:3px solid #0A3EDC;border-top:0;border-radius:6px 6px 0 0}
+.xp-bar{display:flex;align-items:center;gap:2px;height:22px;padding:0 3px 0 6px;margin:0 -3px;border-radius:6px 6px 0 0;background:linear-gradient(#2E7BF4,#0A5AE6 30%,#0549D6 80%,#0A3EDC);color:#fff;font:700 11px/1 "Gulim","굴림","Dotum","Nanum Gothic",sans-serif;text-shadow:1px 1px 0 #0a246a}
+.xp-t{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.xp-b{flex:none;width:17px;height:17px;padding:0;border:1px solid #fff;border-radius:2px!important;background:#2663E2;color:#fff;font:700 10px/1 sans-serif;display:inline-flex;align-items:center;justify-content:center}
+.xp-b.x{background:#D9431E}
+.xp-in{background:#fff;margin:0}
+/* 푸터 */
+.ft{display:flex;align-items:center;gap:4px;padding:3px 6px;font-size:11px;line-height:1.2}
+.ft label{display:flex;align-items:center;gap:3px;cursor:pointer;flex:1;white-space:nowrap;overflow:hidden}
+.ft input{margin:0;width:11px;height:11px}
+.ft-blue{background:#3557A8;color:#fff;justify-content:flex-end}
+.ft-blue .sx{width:13px;height:13px;padding:0;font-size:9px;line-height:1;border:1px solid #fff;background:#1d3a80;color:#fff}
+.ft-gray{background:#D6D6D6;border-top:1px solid #aaa}
+.ft-gray .close{font-size:10px;padding:1px 5px;border:1px solid #555;background:#666;color:#fff}
+.ft-beige{background:#E9DDB0;border-top:1px solid #b69b45;color:#3a2a00}
+.cls-btn{font-size:11px;padding:2px 10px;background:#ECE9D8;border:1px solid #555;color:#000}
+/* B1 교육센터형 */
+.b1{padding:.5em .6em .6em}
+.b1-top{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #1B3A8A;padding-bottom:.2em;margin-bottom:.35em;font-size:.85em;font-weight:700}
+.b1-top b{color:#1B3A8A}
+.b1-h{font-size:1.75em;margin:.15em 0}
+.b1-s{font-weight:700;font-size:.95em;margin:.1em 0 .3em}
+.b1-box{display:flex;align-items:center;justify-content:space-between;gap:.4em;border:1px solid #1B3A8A;padding:.3em .45em;margin-top:.4em;font-size:.85em}
+.more{flex:none;background:#F08A00;color:#fff;font-weight:700;font-size:.9em;padding:.15em .4em;border:0}
+/* B2 이벤트형 */
+.b2{padding:.6em .7em .7em;background:#F3F8FD}
+.b2-k{font-size:.8em;color:#2A7AB8;font-weight:700}
+.b2-h{display:flex;align-items:center;gap:.3em;font-size:1.9em;color:#1A8AC4;margin:.1em 0 .35em}
+.b2-badge{flex:none;font:700 .45em/1 "Gulim","Nanum Gothic",sans-serif;background:#2A7AB8;color:#fff;padding:.3em .35em}
+.b2 p{margin:.15em 0;font-size:.9em;color:#444}
+.b2 .red{color:#D0021B;font-weight:700}
+.pill{display:inline-block;margin-top:.5em;font-size:.85em;font-weight:700;padding:.25em .8em;border:1px solid #999;border-radius:999px;background:#fff;color:#333}
+/* C1 명품형(금색) */
+.c1{padding:.6em .7em .7em;background:linear-gradient(160deg,#FCEFC0,#EBC860 60%,#D9A932);border:2px solid #fff;outline:1px solid #B48A2A;text-align:center}
+.c1-a{font-size:1.25em;color:#6B1A08;margin-bottom:.15em}
+.c1-big{font-size:3.1em;color:#7A1A0A;text-shadow:1px 1px 0 #f7e7b0}
+.c1-s{font-size:1.05em;color:#3E2400;margin-top:.25em}
+.c1-f{font-size:.85em;color:#5a3a00;margin-top:.45em;font-weight:700}
+/* C2 공지형(노란 바탕) */
+.c2{padding:.4em .65em .5em;background:#FFFBD0}
+.c2-tool{display:flex;gap:3px;margin-bottom:.4em}
+.c2-tool i{width:12px;height:11px;border:1px solid #777;display:block}
+.c2-h{font-size:1.6em;text-align:center;border-bottom:1px solid #C9A400;padding-bottom:.25em;margin-bottom:.4em}
+.c2 p{margin:0 0 .35em;font-size:.88em;line-height:1.5;color:#222}
+.c2-ft{text-align:center;color:#8A4B00;font-size:11px;padding:4px 0 2px}
+.c2-ft button{background:none;border:0;color:#8A4B00;font-size:11px;padding:0}
+/* A 윈도우 10 알림 */
+.pa{background:#1F5FAE;color:#fff;padding:.9em .9em .75em;font-family:"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Nanum Gothic",sans-serif}
+.pa-top{display:flex;gap:.75em;align-items:flex-start}
+.pa-av{flex:none;width:3.6em;height:3.6em;background:#fff}
+.pa-av svg{display:block;width:100%;height:100%}
+.pa-t{font-weight:700;font-size:1.15em;line-height:1.25}
+.pa-t .hrt{color:#E0245E}
+.pa-m{font-size:1em;color:#DCE8F7;margin-top:.15em}
+.pa-src{font-size:.78em;color:#B4C8E6;margin-top:.3em}
+.pa-close{display:block;margin:.8em 0 0 auto;width:48%;height:2.4em;border:0;background:#4A7FC2;color:#fff;font-size:1em}
+.pa-close:hover{background:#5c8fd0}
+/* 전원 꺼짐 */
+#blackout{position:fixed;inset:0;background:#000;z-index:2147483600;display:none}
+#blackout.on{display:block}
+#blackout .crt{position:absolute;inset:0;background:#fff;transform-origin:50% 50%;opacity:0}
+#blackout.on .crt{animation:crt .45s linear forwards}
+@keyframes crt{0%{opacity:1;transform:scale(1,1)}30%{opacity:1;transform:scale(1,.006)}70%{opacity:1;transform:scale(.01,.006)}100%{opacity:0;transform:scale(0,0)}}
+</style>
+<div id="popupLayer"></div>
+<div id="blackout"><div class="crt"></div></div>
+
+<!-- ── 팝업 문구 데이터 (실제 500개 용례로 교체할 곳) ──
+     성적 지향을 중립적으로 지칭하는 용례(1번 유형)는 넣지 않는다.
+     temporary 를 false 로 바꾸면 블루스크린의 최종 문구가 표시된다. -->
+<script type="application/json" id="popupPhrases">
+{
+  "temporary": true,
+  "items": [
+    "야 게이야",
+    "게이야 뭐하냐",
+    "게이야 이거 봐라",
+    "게이야 ㅋㅋㅋㅋㅋ",
+    "게이들아 뭐함",
+    "이거 본 게이 있냐",
+    "게이야 밥 먹었냐",
+    "게이야 왜 대답 안 하냐",
+    "게이야 여기 봐봐",
+    "게이야 어디 가냐",
+    "게이야 왜 무시하냐",
+    "게이야 잠깐만",
+    "게이야 또 닫냐",
+    "야 게이야!!",
+    "게이야 듣고 있냐"
+  ]
+}
+</script>
+
+<script>
+{
+/* ═════════════ CONFIG — 모든 수치는 초기 개발값 ═════════════ */
+const CONFIG = {
+  article: { maxWidth: 600, fontSize: 15, lineHeight: 1.95 },
+  intro: { steps: ['야', ',', '\n', '게', '이', '야'], typeInterval: 420, startDelay: 900, fontWait: 2500 },
+  // 세 번째 섹션의 두 번째 문장이 나타나는 지점 (섹션 상단이 화면 높이의 몇 배만큼 지나갔을 때)
+  s3RevealAt: 0.35,
+  // 전반부 진행률: 0 = 첫 섹션이 화면 맨 위, 1 = 마지막 문단 끝이 화면 높이의 readLine 지점
+  readLine: 0.8,
+  stages: [
+    { from: 0.00, interval: null, first: 0, max: 0 },                                    // 0 정상 기사 (1섹션)
+    { from: 0.18, interval: [6000, 9000], first: 1200, max: 1, size: [200, 250],
+      zones: ['br'], types: { A: 1, B: 0, C: 0 } },                                       // 1 우측 하단 1개 (2섹션)
+    { from: 0.40, interval: [4500, 6500], first: 1500, max: 2, size: [170, 250],
+      zones: ['br', 'br', 'bl', 'tr'], types: { A: 0.5, B: 0.3, C: 0.2 } },              // 2 귀퉁이 1~2개
+    { from: 0.58, interval: [2600, 3800], first: 900, max: 4, size: [150, 270],
+      zones: ['br', 'bl', 'tr', 'tl', 'center'], types: { A: 0.25, B: 0.4, C: 0.35 } },  // 3 본문 침범 (3섹션)
+    { from: 0.74, interval: [1300, 2200], first: 500, max: 8, size: [130, 290],
+      zones: ['random', 'random', 'center'], types: { A: 0.2, B: 0.45, C: 0.35 } },      // 4 열람 방해 (4섹션)
+    { from: 0.90, interval: [450, 850], first: 200, max: 18, size: [120, 300],
+      zones: ['random'], types: { A: 0.15, B: 0.45, C: 0.4 } }                          // 5 화면 점령 직전
+  ],
+  // 마지막 문단 도달 → 팝업이 화면 전체를 메움 (빈 칸부터 채우는 방식)
+  takeover: { duration: 2600, interval: [28, 50], perTick: 2, cell: 110, max: 260, size: [140, 300],
+              types: { A: 0.15, B: 0.45, C: 0.4 } },
+  blackHold: 800,
+  bluescreen: { height: '100vh', dialogDelay: 650, noteDelay: 2500 },
+  notice: {
+    final: '방금 당신이 마주한 표현들은 불쾌감을 주기 위해 만들어 낸 말이 아니라, 실제로 수집한 500개의 용례 중 일부다.',
+    temporary: '※ 방금 팝업에 나온 문구는 개발용 임시 데이터입니다. 실제 수집한 용례가 입력되면 이 자리에 해당 안내가 표시됩니다.'
+  },
+  chrome: {
+    windowTitles: [':: 알림센터 :: - 웹 페이지 대화 상자', ':: 이벤트 안내 :: - 웹 페이지 대화 상자', ':: 공지 :: - 웹 페이지 대화 상자', ':: 새 소식 :: - 웹 페이지 대화 상자', ':: 오늘의 운세 :: - 웹 페이지 대화 상자'],
+    b1Left: ['알림센터', '커뮤니티', '친구찾기'], b1Right: ['추천메시지', 'HOT', 'NEW'],
+    b2Kicker: ['프리미엄', '회원 전용', '깜짝'], b2Badge: ['제2회', 'HOT', 'D-1'],
+    toastSource: '웹 알림 • 알 수 없는 사이트',
+    once: '한번만 창 띄우기', today: '오늘 하루 이 창을 열지 않음', day: '하루동안 이 창을 열지 않음',
+    more: '자세히보기 »', pill: '◉ 자세히 보기', close: 'CLOSE', ok: '확인', shut: '닫기'
+  }
+};
+
+/* ═════════════ 데이터 ═════════════ */
+const DATA = JSON.parse(document.getElementById('popupPhrases').textContent);
+const PHRASES = DATA.items;
+
+/* ═════════════ 레이아웃 값 적용 ═════════════ */
+for (const a of document.querySelectorAll('.article')) {
+  a.style.setProperty('--mw', CONFIG.article.maxWidth + 'px');
+  a.style.setProperty('--fs', CONFIG.article.fontSize + 'px');
+  a.style.setProperty('--lh', CONFIG.article.lineHeight);
+}
+const bsod = document.getElementById('bsod');
+bsod.style.minHeight = CONFIG.bluescreen.height;
+
+/* ═════════════ 유틸 ═════════════ */
+const rand = (a, b) => a + Math.random() * (b - a);
+const randi = (a, b) => Math.floor(rand(a, b + 1));
+const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+const pickW = w => { let r = Math.random() * Object.values(w).reduce((s, v) => s + v, 0); for (const k in w) { r -= w[k]; if (r <= 0) return k; } return Object.keys(w)[0]; };
+const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+const phrase = () => pick(PHRASES);
+
+/* ═════════════ 인트로: 화면을 꽉 채운 ‘야, / 게이야’ 한 덩어리씩 ═════════════ */
+const shout = document.getElementById('shout');
+const steps = [];
+for (const s of CONFIG.intro.steps) {
+  if (s === '\n') { shout.appendChild(document.createElement('br')); continue; }
+  const sp = el('span', null, s); shout.appendChild(sp); steps.push(sp);
+}
+// 페이지·서체가 준비되고 화면이 보일 때 재생, 위로 돌아와 인트로가 다시 보이면 재생
+let introTimers = [], introPlayed = false, introAway = false;
+function playIntro() {
+  introTimers.forEach(clearTimeout); introTimers = [];
+  steps.forEach(sp => sp.classList.remove('on'));
+  steps.forEach((sp, i) => introTimers.push(setTimeout(() => sp.classList.add('on'), CONFIG.intro.startDelay + i * CONFIG.intro.typeInterval)));
+  introPlayed = true;
+}
+function introWhenReady() {
+  if (introPlayed || document.visibilityState !== 'visible') return;
+  playIntro();
+}
+const loaded = new Promise(r => document.readyState === 'complete' ? r() : addEventListener('load', r, { once: true }));
+const fontsOk = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+Promise.race([Promise.all([loaded, fontsOk]), new Promise(r => setTimeout(r, CONFIG.intro.fontWait))]).then(() => {
+  document.addEventListener('visibilitychange', introWhenReady);
+  introWhenReady();
+});
+const introEl = document.querySelector('.intro');
+if ('IntersectionObserver' in window) {
+  new IntersectionObserver(es => {
+    for (const e of es) {
+      if (e.intersectionRatio < 0.1) introAway = true;
+      else if (e.intersectionRatio > 0.6 && introAway && introPlayed) { introAway = false; playIntro(); }
+    }
+  }, { threshold: [0, 0.1, 0.6, 1] }).observe(introEl);
+}
+
+/* ═════════════ 팝업 만들기 ═════════════ */
+const layer = document.getElementById('popupLayer');
+let zTop = 1000;
+
+function btn(cls, label) { const b = el('button', cls, label); b.type = 'button'; return b; }
+function checkFoot(cls, label, extra) {
+  const f = el('div', 'ft ' + cls), lb = el('label'), cb = el('input');
+  cb.type = 'checkbox'; cb.className = 'cb';
+  lb.append(cb, document.createTextNode(label)); f.append(lb);
+  if (extra) f.append(extra);
+  return f;
+}
+function xpWindow(inner, foot) {
+  const p = el('div', 'pp xp'), bar = el('div', 'xp-bar');
+  bar.append(el('span', 'xp-t', pick(CONFIG.chrome.windowTitles)), el('span', 'xp-b', '_'), el('span', 'xp-b', '□'), btn('xp-b x', '✕'));
+  p.append(bar, inner);
+  if (foot) p.append(foot);
+  return p;
+}
+const C = CONFIG.chrome;
+
+// TYPE A — 윈도우 10 알림 (우측 하단 토스트)
+const SMILEY = '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="#FFCC33" stroke="#E0A800"/><path d="M11 15c0-2.5 3.6-2.5 3.6 0 0-2.5 3.6-2.5 3.6 0 0 2.2-3.6 4.4-3.6 4.4S11 17.2 11 15zM21.4 15c0-2.5 3.6-2.5 3.6 0 0-2.5 3.6-2.5 3.6 0 0 2.2-3.6 4.4-3.6 4.4S21.4 17.2 21.4 15z" fill="#E0245E"/><path d="M12 24c4 5 12 5 16 0" stroke="#7a4a00" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+function buildA() {
+  const p = el('div', 'pp pa'), top = el('div', 'pa-top'), av = el('div', 'pa-av'), tx = el('div');
+  av.innerHTML = SMILEY;
+  const t = el('div', 'pa-t', phrase());
+  if (Math.random() < .6) { t.append(' '); t.append(el('span', 'hrt', '♥')); }
+  tx.append(t, el('div', 'pa-m', phrase()), el('div', 'pa-src', C.toastSource));
+  top.append(av, tx);
+  p.append(top, btn('pa-close x', C.shut));
+  return p;
+}
+
+// TYPE B — 2000년대 포털 팝업 (교육센터형 / 이벤트형)
+function buildB() {
+  if (Math.random() < .55) {
+    const b = el('div', 'xp-in b1'), top = el('div', 'b1-top');
+    top.append(el('b', null, pick(C.b1Left)), el('span', null, pick(C.b1Right)));
+    const red = Math.random() < .5;
+    const h1 = el('div', 'b1-h hv', phrase()); h1.style.color = red ? '#D0021B' : '#1B2F7A';
+    const s1 = el('div', 'b1-s', phrase()); s1.style.color = red ? '#1B2F7A' : '#D0021B';
+    const h2 = el('div', 'b1-h hv', phrase()); h2.style.color = red ? '#1B2F7A' : '#C2185B'; h2.style.fontSize = '1.45em';
+    const s2 = el('div', 'b1-s', phrase()); s2.style.color = '#555'; s2.style.fontWeight = '400';
+    const box = el('div', 'b1-box'); box.append(el('span', null, phrase()), btn('more', C.more));
+    b.style.textAlign = pick(['left', 'left', 'center']);
+    b.append(top, h1, s1, h2, s2, box);
+    return xpWindow(b, checkFoot('ft-blue', C.once, btn('sx x', '✕')));
+  }
+  const b = el('div', 'xp-in b2'), h = el('div', 'b2-h hv');
+  h.append(el('span', null, phrase()), el('span', 'b2-badge', pick(C.b2Badge)));
+  b.append(el('div', 'b2-k', pick(C.b2Kicker)), h, el('p', null, phrase()), el('p', 'red', phrase()), el('p', null, phrase()), btn('pill', C.pill));
+  return xpWindow(b, checkFoot('ft-gray', C.today, btn('close x', C.close)));
+}
+
+// TYPE C — 명품형(금색 붓글씨) / 공지형(노란 바탕)
+function buildC() {
+  if (Math.random() < .5) {
+    const b = el('div', 'xp-in c1');
+    b.append(el('div', 'c1-a srf', phrase()), el('div', 'c1-big brush', phrase()), el('div', 'c1-s srf', phrase()), el('div', 'c1-f', phrase()));
+    return xpWindow(b, checkFoot('ft-beige', C.once, btn('cls-btn x', C.ok)));
+  }
+  const b = el('div', 'xp-in c2'), tool = el('div', 'c2-tool');
+  ['#5b8bd6', '#9b9b9b', '#d6b45b', '#6fb36f'].forEach(c => { const i = el('i'); i.style.background = c; tool.append(i); });
+  const n = randi(2, 3), ps = [];
+  for (let i = 0; i < n; i++) ps.push(el('p', null, Array.from({ length: randi(3, 5) }, phrase).join(' ')));
+  const ft = el('div', 'c2-ft'); ft.append(C.day + ' [', btn('x', C.shut), ']');
+  b.append(tool, el('div', 'c2-h hv', phrase()), ...ps, ft);
+  return xpWindow(b);
+}
+
+function makePopup(cfg) {
+  const type = pickW(cfg.types);
+  const w = Math.round(Math.min(rand(cfg.size[0], cfg.size[1]), innerWidth - 16));
+  const p = type === 'A' ? buildA() : type === 'B' ? buildB() : buildC();
+  p.style.width = w + 'px';
+  p.style.fontSize = Math.max(10.5, Math.min(14, 12 * w / 230)).toFixed(2) + 'px';   // 내용 글자는 창 크기에 비례 (최소 10.5px)
+  p.style.zIndex = ++zTop;
+  p.addEventListener('click', e => { if (e.target.closest('.x')) p.remove(); });
+  p.addEventListener('change', e => { if (e.target.classList.contains('cb')) p.remove(); });
+  layer.appendChild(p);
+  return p;
+}
+
+function place(p, zone) {
+  const W = innerWidth, H = innerHeight, w = p.offsetWidth, h = p.offsetHeight, m = 10;
+  let x, y;
+  switch (zone) {
+    case 'br': x = W - w - m - rand(0, 40); y = H - h - m - rand(0, 50); break;
+    case 'bl': x = m + rand(0, 40); y = H - h - m - rand(0, 50); break;
+    case 'tr': x = W - w - m - rand(0, 40); y = m + rand(0, 50); break;
+    case 'tl': x = m + rand(0, 40); y = m + rand(0, 50); break;
+    case 'center': x = (W - w) / 2 + rand(-120, 120); y = (H - h) / 2 + rand(-90, 90); break;
+    default: x = rand(0, W - w); y = rand(0, H - h);
+  }
+  p.style.left = Math.round(Math.max(0, Math.min(x, W - w))) + 'px';
+  p.style.top = Math.round(Math.max(0, Math.min(y, H - h))) + 'px';
+}
+const spawn = (cfg, zones) => place(makePopup(cfg), pick(zones));
+const clearPopups = () => { layer.textContent = ''; };
+
+/* ═════════════ 스크롤 → 단계 ═════════════ */
+const first = document.getElementById('firstHalf');
+const last = document.getElementById('lastParagraph');
+const s3 = document.getElementById('s3'), s3later = document.getElementById('s3later');
+let phase = 'running';   // running → takeover → black → done | off
+let stage = 0, timer = null, timers = [];
+
+function progress() {
+  const st = first.getBoundingClientRect().top + scrollY;
+  const end = last.getBoundingClientRect().bottom + scrollY - innerHeight * CONFIG.readLine;
+  return (scrollY - st) / Math.max(1, end - st);
+}
+function stageFor(p) { let s = 0; CONFIG.stages.forEach((x, i) => { if (p >= x.from) s = i; }); return s; }
+
+function schedule(d) { clearTimeout(timer); timer = setTimeout(tick, d); }
+function tick() {
+  if (phase !== 'running') return;
+  const s = CONFIG.stages[stage];
+  if (!s.interval) return;
+  if (layer.childElementCount < s.max) spawn(s, s.zones);
+  schedule(rand(s.interval[0], s.interval[1]));
+}
+
+let ticking = false;
+function onScroll() {
+  if (ticking) return; ticking = true;
+  requestAnimationFrame(() => {
+    ticking = false;
+    if (s3.getBoundingClientRect().top <= -innerHeight * CONFIG.s3RevealAt) s3later.classList.add('on');
+    if (phase !== 'running') return;
+    const p = progress(), s = stageFor(p);
+    if (s > stage) { stage = s; schedule(CONFIG.stages[s].first); }   // 단계는 되돌아가지 않는다
+    if (p >= 1) startTransition();
+  });
+}
+addEventListener('scroll', onScroll, { passive: true });
+addEventListener('resize', onScroll, { passive: true });
+setInterval(onScroll, 200);   // 스크롤 이벤트가 전달되지 않는 환경 대비
+
+/* ═════════════ 화면 점령 → 전원 꺼짐 → 블루스크린 (단 한 번) ═════════════ */
+const blackout = document.getElementById('blackout');
+const dlg = document.getElementById('sysdlg');
+const note = document.getElementById('sysNote');
+note.textContent = DATA.temporary ? CONFIG.notice.temporary : CONFIG.notice.final;
+const lock = on => { document.documentElement.style.overflow = on ? 'hidden' : ''; };
+const later = (fn, d) => { timers.push(setTimeout(fn, d)); };
+
+function startTransition() {
+  if (phase !== 'running') return;
+  phase = 'takeover';
+  clearTimeout(timer);
+  lock(true);
+  const t = CONFIG.takeover, endAt = performance.now() + t.duration;
+  const cols = Math.ceil(innerWidth / t.cell), rows = Math.ceil(innerHeight / t.cell);
+  const open = new Set(Array.from({ length: cols * rows }, (_, i) => i));
+  const fill = () => {
+    const p = makePopup(t), w = p.offsetWidth, h = p.offsetHeight;
+    let cx, cy;
+    if (open.size) {
+      const c = [...open][Math.floor(Math.random() * open.size)];
+      cx = (c % cols + .5) * t.cell; cy = (Math.floor(c / cols) + .5) * t.cell;
+    } else { cx = rand(0, innerWidth); cy = rand(0, innerHeight); }
+    const x = Math.round(cx - w / 2 + rand(-w / 4, w / 4)), y = Math.round(cy - h / 2 + rand(-h / 4, h / 4));
+    p.style.left = x + 'px'; p.style.top = y + 'px';
+    for (const c of [...open]) {
+      const ccx = (c % cols + .5) * t.cell, ccy = (Math.floor(c / cols) + .5) * t.cell;
+      if (ccx >= x && ccx <= x + w && ccy >= y && ccy <= y + h) open.delete(c);
+    }
+  };
+  const flood = () => {
+    if (phase !== 'takeover') return;
+    if (performance.now() >= endAt) return powerOff();
+    for (let i = 0; i < t.perTick; i++) if (layer.childElementCount < t.max) fill();
+    later(flood, rand(t.interval[0], t.interval[1]));
+  };
+  flood();
+}
+function powerOff() {
+  phase = 'black';
+  blackout.classList.add('on');      // 순간 전환 + 브라운관 꺼지는 ‘띡’
+  clearPopups();
+  later(showBlue, CONFIG.blackHold);
+}
+function showBlue(skipDelays) {
+  phase = 'done';
+  timers.forEach(clearTimeout); timers = [];
+  clearPopups();
+  bsod.classList.add('on');
+  window.scrollTo({ top: bsod.offsetTop, behavior: 'instant' });
+  blackout.classList.remove('on');
+  lock(false);
+  if (skipDelays) { dlg.classList.add('on'); note.classList.add('on'); return; }
+  later(() => dlg.classList.add('on'), CONFIG.bluescreen.dialogDelay);
+  later(() => note.classList.add('on'), CONFIG.bluescreen.dialogDelay + CONFIG.bluescreen.noteDelay);
+}
+
+/* ═════════════ Escape: 팝업 연출 종료 ═════════════ */
+addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  if (phase === 'running') { phase = 'off'; clearTimeout(timer); clearPopups(); }
+  else if (phase === 'takeover' || phase === 'black') { clearTimeout(timer); showBlue(true); }
+  else clearPopups();
+});
+
+/* 접속 시 항상 인트로부터 */
+try { history.scrollRestoration = 'manual'; } catch (_) {}
+let userMoved = false;
+for (const ev of ['wheel', 'touchstart', 'keydown', 'mousedown']) addEventListener(ev, () => { userMoved = true; }, { once: true, passive: true });
+const toTop = () => { if (!userMoved) window.scrollTo({ top: 0, behavior: 'instant' }); };
+toTop();
+document.addEventListener('DOMContentLoaded', toTop);
+addEventListener('load', toTop);
+addEventListener('pageshow', toTop);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(toTop);
+[50, 200, 500, 1000, 1800].forEach(d => setTimeout(toTop, d));
+onScroll();
+}
+</script>
+</body>
+</html>
