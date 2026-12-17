@@ -43,12 +43,13 @@
 - 서체(Noto Serif KR 등)는 Google Fonts에서 불러오며, 불러오지 못하면 바탕체 계열로 표시됩니다.
 
 ## 댓글 (Supabase)
-GitHub Pages에서는 댓글이 Supabase에 저장됩니다. 쓰는 사람은 로그인할 필요가 없고, 모든 방문자가 지금까지 쌓인 댓글을 봅니다.
-1. supabase.com 에서 가입하고 New project 를 만듭니다(지역은 Northeast Asia (Seoul)).
-2. 왼쪽 SQL Editor 에 supabase-setup.sql 내용을 붙여 넣고 Run.
-3. 왼쪽 Project Settings > API(또는 API Keys) 에서 Project URL 과 공개 키(anon 또는 publishable)를 복사합니다.
-   secret / service_role 키는 절대 넣지 마세요.
-4. 두 값을 index.html 의 `const SUPA = { url: '', key: '' }` 에 넣습니다. (Claude에게 알려 주면 대신 넣어 줍니다.)
-- 댓글 지우기: Supabase > Table Editor > comments 에서 줄을 골라 Delete.
-- 무료 요금제는 오래(약 1주일) 아무도 접속하지 않으면 일시 정지됩니다. 대시보드에서 Restore 하면 되고 댓글은 남아 있습니다.
-- 값이 비어 있으면 댓글은 방문자 각자의 브라우저에만 저장됩니다.
+댓글은 Supabase의 `public.language_article_comments` 표에 저장됩니다. 모든 방문자가 로그인 없이 같은 댓글 기록을 읽고 쓸 수 있습니다. URL의 경로, 쿼리, 해시가 달라도 같은 기사 식별자 `gay-article-v2`를 사용합니다.
+
+- 연결 정보: `index.html`의 `const SUPA`. 브라우저 공개용 publishable 키만 사용합니다.
+- 공용 댓글은 서버에 저장되며, 페이지를 다시 열거나 다른 기기에서 접속해도 조회됩니다. 열린 페이지는 15초마다, 또는 다시 탭으로 돌아올 때 새 댓글을 불러옵니다.
+- 500개보다 오래된 댓글도 순차적으로 조회합니다.
+- 방문자는 댓글을 등록·조회할 수 있고, 다른 댓글을 수정·삭제할 수 없습니다. 댓글 삭제는 프로젝트 소유자가 Supabase Table Editor에서 합니다.
+- 이전 버전에서 각 브라우저의 `gayComments`에 저장했던 댓글은 그대로 남아 있으며 자동으로 공개 업로드하지 않습니다.
+- 편집 모드에서 내려받은 HTML에도 같은 연결 설정이 보존됩니다.
+
+새 프로젝트로 옮기려면 `supabase-setup.sql`로 전용 표와 정책을 만들고 `SUPA`의 Project URL과 publishable 키를 바꿉니다. secret 또는 service_role 키는 HTML에 넣지 않습니다.
