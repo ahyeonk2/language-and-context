@@ -1,4 +1,7 @@
-# 야, 게이야!! — 인터랙티브 기사
+# 게이라는 단어, 어디까지 쓰일까? — 인터랙티브 기사 (찌라시 인트로 버전)
+
+첫 화면에서 실제 게시글 제목 22개가 하나씩 나타나며 화면을 도배하는 활자 콜라주 버전입니다(‘게이’는 빨강). 기사 중간의 팝업 연출과 블루스크린 전환은 첫 버전과 같습니다.
+첫 화면 문구와 장수·속도는 `index.html` 스크립트의 `INTRO` 객체에서 바꿉니다.
 
 ‘게이’라는 단어가 호칭·조롱으로 무분별하게 쓰이는 현상을 다루는 인터랙티브 기사입니다.
 서버 없이 `index.html` 하나로 동작합니다.
@@ -38,3 +41,14 @@
 - 실제 성적 지향을 중립적으로 지칭하는 용례(1번 유형)는 팝업 문구에 넣지 않습니다.
 - `Esc` 키를 누르면 팝업 연출이 끝나고 기사를 계속 읽을 수 있습니다.
 - 서체(Noto Serif KR 등)는 Google Fonts에서 불러오며, 불러오지 못하면 바탕체 계열로 표시됩니다.
+
+## 댓글 (Supabase)
+GitHub Pages에서는 댓글이 Supabase에 저장됩니다. 쓰는 사람은 로그인할 필요가 없고, 모든 방문자가 지금까지 쌓인 댓글을 봅니다.
+1. supabase.com 에서 가입하고 New project 를 만듭니다(지역은 Northeast Asia (Seoul)).
+2. 왼쪽 SQL Editor 에 supabase-setup.sql 내용을 붙여 넣고 Run.
+3. 왼쪽 Project Settings > API(또는 API Keys) 에서 Project URL 과 공개 키(anon 또는 publishable)를 복사합니다.
+   secret / service_role 키는 절대 넣지 마세요.
+4. 두 값을 index.html 의 `const SUPA = { url: '', key: '' }` 에 넣습니다. (Claude에게 알려 주면 대신 넣어 줍니다.)
+- 댓글 지우기: Supabase > Table Editor > comments 에서 줄을 골라 Delete.
+- 무료 요금제는 오래(약 1주일) 아무도 접속하지 않으면 일시 정지됩니다. 대시보드에서 Restore 하면 되고 댓글은 남아 있습니다.
+- 값이 비어 있으면 댓글은 방문자 각자의 브라우저에만 저장됩니다.
